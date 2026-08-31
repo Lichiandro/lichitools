@@ -145,6 +145,6 @@ function mostrarPopup(texto){
 document.querySelectorAll("[data-icon]").forEach(icon => {
     const file = icon.dataset.icon;
 
-    icon.style.maskImage = `url("/layout/assets/${file}.svg")`;
-    icon.style.webkitMaskImage = `url("/layout/assets/${file}.svg")`;
+    icon.style.maskImage = `url("/lichitools/layout/assets/${file}.svg")`;
+    icon.style.webkitMaskImage = `url("/lichitools/layout/assets/${file}.svg")`;
 });
