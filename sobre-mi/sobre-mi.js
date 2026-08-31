@@ -45,6 +45,6 @@ document.querySelectorAll(".lichi-gif").forEach(e => {
             numGif = "";
         }
 
-        e.src = `/layout/assets/cat${numGif}.gif`
+        e.src = `/lichitools/layout/assets/cat${numGif}.gif`
     })
 })

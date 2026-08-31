@@ -84,7 +84,7 @@ updates.forEach(update => {
     <p><strong>${update.fecha}</strong></p>
 
     <div class='gif-content'>
-        <img class='lichi-gif' src='/layout/assets/cat${createGif}.gif' alt='gato bailando'>
+        <img class='lichi-gif' src='/lichitools/layout/assets/cat${createGif}.gif' alt='gato bailando'>
     </div>
     `;
 
@@ -98,6 +98,6 @@ document.querySelectorAll(".lichi-gif").forEach(e => {
             numGif = "";
         }
 
-        e.src = `/layout/assets/cat${numGif}.gif`
+        e.src = `/lichitools/layout/assets/cat${numGif}.gif`
     })
 })
