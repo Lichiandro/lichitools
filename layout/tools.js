@@ -16,7 +16,7 @@ export const tools = [
         <p>Es una herramienta útil para programadores (o curiosos) que quieran aprender o trabajar con Brainfuck de forma rápida y sencilla.</p>`,
 
         icono: "🧠💻",
-        ruta: "/tools/conversor_bf/index.html",
+        ruta: "/lichitools/tools/conversor_bf/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [2, 5],
@@ -49,7 +49,7 @@ export const tools = [
         <p>Está pensada tanto para resolver cálculos rápidos como para aprender porcentajes.</p>`,
 
         icono: "🧠💡",
-        ruta: "/tools/porcentajes/index.html",
+        ruta: "/lichitools/tools/porcentajes/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 5],
@@ -80,7 +80,7 @@ export const tools = [
         <p>Resulta especialmente útil para estudiantes de informática, programación y electrónica, así como para cualquier persona que necesite realizar conversiones numéricas.</p>`,
 
         icono: "🧮➗",
-        ruta: "/tools/conversor_bases/index.html",
+        ruta: "/lichitools/tools/conversor_bases/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -109,7 +109,7 @@ export const tools = [
         <p>Puede utilizarse tanto como una ruleta tradicional como para crear sorteos con probabilidades personalizadas.</p>`,
 
         icono: "🎰🎲",
-        ruta: "/tools/ruleta/index.html",
+        ruta: "/lichitools/tools/ruleta/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -140,7 +140,7 @@ export const tools = [
         <p>La función de audio permite manipular la velociad y frecuencia con la que se reproduce.</p>`,
 
         icono: "🔊💡",
-        ruta: "/tools/traductor_morse/index.html",
+        ruta: "/lichitools/tools/traductor_morse/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2],
@@ -167,7 +167,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🖋📜",
-        ruta: "/tools/generador_nombres/index.html",
+        ruta: "/lichitools/tools/generador_nombres/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -194,7 +194,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🔎📖",
-        ruta: "/tools/corrector_texto/index.html",
+        ruta: "/lichitools/tools/corrector_texto/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -221,7 +221,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🧮⚱",
-        ruta: "/tools/conversor_romanos/index.html",
+        ruta: "/lichitools/tools/conversor_romanos/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -248,7 +248,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🧮⚡",
-        ruta: "/tools/fibonacci/index.html",
+        ruta: "/lichitools/tools/fibonacci/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -275,7 +275,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🔒🔑",
-        ruta: "/tools/passwords/index.html",
+        ruta: "/lichitools/tools/passwords/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -301,7 +301,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "💻💿",
-        ruta: "/tools/screensaver/index.html",
+        ruta: "/lichitools/tools/screensaver/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -328,7 +328,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "🔒⚱",
-        ruta: "/tools/cesar/index.html",
+        ruta: "/lichitools/tools/cesar/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],
@@ -355,7 +355,7 @@ export const tools = [
         <p>. . .</p>`,
 
         icono: "⭕🟥",
-        ruta: "/tools/geometry/index.html",
+        ruta: "/lichitools/tools/geometry/index.html",
 
         autores: ["Lichiandro"],
         relacionadas: [1, 2, 5],

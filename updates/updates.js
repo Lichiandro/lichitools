@@ -1,4 +1,4 @@
-import { updates } from "/layout/data/updates.js";
+import { updates } from "/lichitools/layout/data/updates.js";
 
 function randomNum(min, max) {
     return Math.round(Math.random() * (max - min) + min);

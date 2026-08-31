@@ -1,4 +1,4 @@
-import { tools } from "/layout/data/tools.js";
+import { tools } from "/lichitools/layout/data/tools.js";
 
 const contenedor = document.getElementById("toolsContainer");
 

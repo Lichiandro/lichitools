@@ -9,16 +9,16 @@ async function cargar(id, archivo) {
 }
 
 await Promise.all([
-    cargar("header", "/layout/components/header.html"),
-    cargar("footer", "/layout/components/footer.html"),
-    cargar("help", "/layout/components/help.html")
+    cargar("header", "/lichitools/layout/components/header.html"),
+    cargar("footer", "/lichitools/layout/components/footer.html"),
+    cargar("help", "/lichitools/layout/components/help.html")
 ]);
 
 
 /* ===========================
    TOOLS RELACIONADAS
 =========================== */
-import { tools } from "/layout/data/tools.js";
+import { tools } from "/lichitools/layout/data/tools.js";
 
 const tool = tools.find(t => t.id === globalThis.toolId);
 if (tool){
