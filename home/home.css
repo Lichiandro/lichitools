@@ -1,0 +1,210 @@
+#modo-container{
+    width: fit-content;
+    margin: 40px auto;
+    padding: 15px;
+
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--color-secundario);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+#modo-container button{
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 1.3rem;
+
+    border-radius: 8px;
+    background: var(--color-boton-hover);
+    color: var(--color-boton-texto-hover);
+}
+
+#modo-container button.activo{
+    background: var(--color-boton-activo);
+    color: var(--color-boton-texto-activo);
+}
+
+.toolInfo{
+    flex:1;
+    width:100%;
+}
+
+#toolsContainer{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.toolCard{
+    background:var(--color-fondo);
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    transition:.2s;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.toolIcon{
+    font-size:40px;
+}
+
+.toolCard a{
+    display:inline-block;
+    padding:10px 20px;
+    background: var(--color-boton);
+    color: var(--color-boton-texto);
+    border-radius:8px;
+    text-decoration:none;
+    margin-top:auto;
+}
+
+.toolCard a:hover{
+    background: var(--color-boton-hover);
+    color: var(--color-boton-texto-hover);
+}
+
+.toolCard h3{
+    color:var(--color-boton);
+    min-height:2.6em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.toolCard p{
+    color:var(--color-texto-secundario);
+}
+
+#toolsContainer.lista{
+    display:flex;
+    flex-direction:column;
+}
+
+#toolsContainer.lista .toolCard{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+#toolsContainer.lista .toolIcon{
+    font-size:24px;
+}
+
+#toolsContainer.lista .toolCard h3{
+    font-size:1rem;
+    display:block;
+    min-height:auto;
+}
+
+#toolsContainer.lista .toolCard p{
+    font-size:.85rem;
+}
+
+#toolsContainer.lista .toolCard a{
+    margin-top:0;
+    padding:6px 14px;
+    font-size:.9rem;
+}
+
+#toolsContainer.lista .toolCard{
+    padding:12px 18px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:20px;
+}
+
+.randomTool{
+    width: min(1150px, 80%);
+}
+
+#randomTool{
+    margin-top: 40px;
+    margin-bottom: -12px;
+}
+
+
+.container-a{
+    width: fit-content;
+    margin: 40px auto;
+    padding: 15px;
+
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--color-secundario);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+.gif-content {
+    display: flex;
+    flex:1;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-15px);
+    transition: .5s;
+}
+
+@keyframes giros {
+    0% {
+        transform: translate(-30%) rotate(-35deg);
+    }
+
+    50% {
+        transform: translate(30%) rotate(35deg);
+    }
+
+    100% {
+        transform: translate(-30%) rotate(-35deg);
+    }
+}
+
+.lichi-gif {    
+    width: 150px;
+    height: 150px;
+    animation: giros 3s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.gif-content:active{
+    transform: scale(.5);
+}
+
+.a-medio{
+    display: flex;
+    flex-direction: column;
+    flex:1;
+    width: 50%;
+}
+
+.a-medio h1{
+    white-space: nowrap;
+    margin:25px;
+}
+
+.a-medio p{
+    display: flex;
+    flex:1;
+    margin-top: 15px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--color-texto-secundario);
+}

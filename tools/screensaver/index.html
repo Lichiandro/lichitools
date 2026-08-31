@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/tools/screensaver/style.css">
+    <title>Salvapantallas</title>
+</head>
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+    
+    <div class="container">
+        <h1>Salvapantallas</h1>
+
+        <div class="espacio">
+            <div class="columna">
+                <div class="fila">
+                    <div>
+                        <label for="forma">Forma:</label>
+                        <select id="forma">
+                            <option value="circulo">Circulo</option>
+                            <option value="cuadrado">Cuadrado</option>
+                            <option value="estrella">Estrella</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="forma">Origen:</label>
+                        <select id="pOrigen">
+                            <option value="centro">Centro</option>
+                            <option value="arriba">Arriba</option>
+                            <option value="abajo">Abajo</option>
+                            <option value="izquierda">Izquierda</option>
+                            <option value="derecha">Derecha</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="fila">
+                    <div>
+                        <label id="pSizeLabel" for="pSize">Tamaño: <strong>5</strong></label>
+                        <input id="pSize" type="range" min="1" max="10" value="5">
+                    </div>
+                    <div>
+                        <label id="pCantidadLabel" for="pCantidad">Frecuencia: <strong>1</strong></label>
+                        <input id="pCantidad" type="range" min="1" max="10" value="1">
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div>
+                        <label id="pVelxLabel" for="pVelx">Velocidad X: <strong>0</strong></label>
+                        <input id="pVelx" type="range" min="-5.0" max="5.0" step="0.1" value="0">
+                    </div>
+                    <div>
+                        <label id="pVelyLabel" for="pVely">Velocidad Y: <strong>0</strong></label>
+                        <input id="pVely" type="range" min="-5.0" max="5.0" step="0.1" value="0">
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div>
+                        <label id="pGxLabel" for="pGx">Gravedad X: <strong>0</strong></label>
+                        <input id="pGx" type="range" min="-1.0" max="1.0" step="0.01" value="0">
+                    </div>
+                    <div>
+                        <label id="pGyLabel" for="pGy">Gravedad Y: <strong>0</strong></label>
+                        <input id="pGy" type="range" min="-1.0" max="1.0" step="0.01" value="0">
+                    </div>
+                </div>
+        
+                <label id="pExtraLabel" for="pExtra">Movimiento extra: <strong>0</strong></label>
+                <input id="pExtra" type="range" min="0" max="2.0" step="0.1" value="0">
+            </div>
+
+            <div class="separador"></div>
+
+            <div class="columna">
+                <canvas id="screensaver"></canvas>
+
+                <button id="activarYa">Vista previa</button>
+
+                <label>Activar luego de: <strong>300</strong> segundos</label>
+                <input type="number" value="300" placeholder="Segundos...">
+
+                <div class="checkbox">
+                    <label for="screensaverOn">Activar Screensaver:</label>
+                    <input id="screensaverOn" type="checkbox" value="false">
+                </div>
+
+                <div class="checkbox">
+                    <label for="permanente">Mantener activo fuera de esta página:</label>
+                    <input id="permanente" type="checkbox" value="false">
+                </div>
+            </div>
+
+            <div class="separador"></div>
+
+            <div class="columna">
+                <label id="pVidaLabel" for="pVida">Frames de vida: <strong>150</strong></label>
+                <input id="pVida" type="range" min="10" max="500" value="250">
+
+                <label id="pRGBLabel">Color RGB:</label>
+                <div class="fila">
+                    <div>
+                        <input id="pR" type="number" min="0" max="255" step="1" value="255" placeholder="R...">
+                    </div>
+                    <div>
+                        <input id="pG" type="number" min="0" max="255" step="1" value="0" placeholder="G...">
+                    </div>
+                    <div>
+                        <input id="pB" type="number" min="0" max="255" step="1" value="0" placeholder="B...">
+                    </div>
+                </div>
+
+                <label id="pRandColorLabel" for="pRandColor">Randomización de color: <strong>25%</strong></label>
+                <input id="pRandColor" type="range" min="0" max="100" value="25">
+
+                <div class="checkbox">
+                    <label for="rail">Rail:</label>
+                    <input id="rail" type="checkbox" value="false">
+                </div>
+
+                <div class="vertical">
+                    <label><strong>Cómo salir:</strong></label>
+                    <label>
+                        <input type="radio" name="exit" value="all" checked> Cualquier interacción
+                    </label>
+                    <label>
+                        <input type="radio" name="exit" value="click"> Click
+                    </label>
+
+                    <label>
+                        <input type="radio" name="exit" value="key"> Cualquier tecla
+                    </label>
+
+                    <label>
+                        <input type="radio" name="exit" value="esc"> Tecla ESC
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="help"></div>
+    <script type="module" src="/tools/screensaver/main.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

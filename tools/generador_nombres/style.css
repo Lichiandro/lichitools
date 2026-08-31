@@ -1,0 +1,43 @@
+.barra{
+    display:flex;
+    gap:15px;
+}
+
+.barraItem{
+    flex: 1;
+}
+
+.container div{
+    margin-bottom: 20px;
+}
+
+.checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.checkbox label{
+    cursor: pointer;
+    margin: 0;
+}
+
+.bloqueado label{
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#nombres{
+    width: min(800px, 60%);
+    margin: auto;
+}
+
+.nombreGenerado{
+    display: flex;
+}
+
+.nombreGenerado button{
+    width: 100px;
+    margin-left: 20px;
+}

@@ -1,0 +1,16 @@
+.barraSuperior, .barraInferior{
+    display:flex;
+    align-items: center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+#modo{
+    flex:1;
+    margin:0;
+}
+
+.barraInferior button, input{
+    width:180px;
+    margin:0;
+}

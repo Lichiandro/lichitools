@@ -1,0 +1,70 @@
+.espacio{
+    display: flex;
+}
+
+.columna{
+    flex: 1;
+    margin-left: 15px;
+}
+
+.fila{
+    display: flex;
+}
+
+.fila div{
+    flex:1;
+    padding: 5px;
+}
+
+.vertical{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vertical label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.checkbox label{
+    cursor: pointer;
+    margin: 0;
+}
+
+#screensaver{
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.separador{
+    width: 2px;
+    align-self: stretch;
+    background: var(--color-boton);
+    margin-left: 15px;
+}
+
+#screensaverPreview {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
+    background: black;
+    overflow: hidden;
+}
+
+#screensaverFullscreen {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

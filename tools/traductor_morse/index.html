@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/tools/traductor_morse/style.css">
+    <title>Traductor de código morse</title>
+</head>
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+    
+    <div class="container">
+        <h1>Traductor de código morse.</h1>
+        
+        <div class="barraSuperior">
+            <button id="traducir">Traducir</button>
+
+            <select id="modo">
+                <option value="txtToMorse">Texto → Morse</option>
+                <option value="morseToTxt">Morse → Texto</option>
+            </select>
+        </div>
+
+        <div class="areas">
+            <div>
+                <p>Entrada:</p>
+                <textarea name="entrada" id="area1" placeholder="Texto de entrada..."></textarea>
+            </div>
+
+            <div>
+                <p>Salida:</p>
+                <textarea name="salida" id="area2" placeholder="Salida..." readonly></textarea>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button id="copy">Copiar</button>
+        </div>
+    </div>
+
+    <div class="container audio">
+        <h1>Audio.</h1>
+        <textarea name="morse" id="area3" placeholder="Código Morse..."></textarea>
+
+        <div class="areas">
+            <div>
+                <p id="valorVelocidad">Velocidad: 12 WPM</p>
+                <input type="range" id="velocidad" min="5" max="30" value="12">
+            </div>
+            <div>
+                <p id="valorFrecuencia">Frecuencia: 700Hz</p>
+                <input type="range" id="frecuencia" min="400" max="1000" value="700">
+            </div>
+        </div>  
+
+        <div class="botones">
+            <button id="play">Escuchar</button>
+            <button id="download">Descargar</button>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="help"></div>
+    <script type="module" src="/tools/traductor_morse/main.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

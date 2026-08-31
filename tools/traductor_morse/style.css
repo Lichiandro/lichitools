@@ -1,0 +1,29 @@
+.barraSuperior, .areas, .botones{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+    margin-bottom: 30px;
+}
+
+#modo, .areas div{
+    flex:1;
+    margin:0;
+}
+
+button{
+    width:180px;
+    margin:0;
+}
+
+textarea{
+    height: 180px;
+}
+
+.audio{
+    width: min(700px, 90%);
+}
+
+.botones{
+    width: 100%;
+    align-items: end;
+}

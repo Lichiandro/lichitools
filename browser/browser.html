@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/browser/browser.css">
+    <title>LichiTools</title>
+</head>
+
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+
+    <div id="browser-container">
+        <select id="selectorTag">
+            <option value="">Todas</option>
+            <option value="texto">Texto</option>
+            <option value="educación">Educación</option>
+            <option value="matemática">Matemática</option>
+            <option value="conversor">Conversores</option>
+            <option value="programación">Programación</option>
+            <option value="codificación">Codificación</option>
+            <option value="utilidades">Utilidades</option>
+            <option value="entretenimiento">Entretenimiento</option>
+        </select>
+        <input id="browser" placeholder="Buscar herramienta...">
+
+        <button id="grilla" class="activo">☷</button>
+        <button id="lista">≣</button>
+    </div>
+    
+    <div class="container">
+        <section id="toolsContainer"></section>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="help"></div>
+    <script type="module" src="/browser/browser.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/tools/porcentajes/style.css">
+    <title>Calculadora de porcentajes</title>
+</head>
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+
+    <div id="tabs">
+        <button id="porcentajeDe" class="activo">% de X</button>
+        <button id="porcentajeEs">% que es</button>
+        <button id="aumento">+ %</button>
+        <button id="disminucion">- %</button>
+        <button id="diferencia">Cambio %</button>
+    </div>
+    
+    <div class="container">
+        <h1 id="titulo%">Porcentaje de un número</h1>
+        <h2 id="subtitulo%">Calcula cuánto representa un porcentaje de un número.</h2>
+
+        <div id="inputs">
+            <div class="inputPorcentaje">
+                <label id="label1">Porcentaje:</label>
+                <input id="valor1" type="number" placeholder="Porcentaje %...">
+                <span id="span1">%</span>
+            </div>
+            
+            <div class="inputPorcentaje">
+                <label id="label2">de:</label>
+                <input id="valor2" type="number" placeholder="Número...">
+                <span id="span2" class="noMostrar">%</span>
+            </div>
+        </div>
+
+        <div id="panelResultado" class="outputPorcentaje">
+            <button id="btnCalcular">Calcular</button>
+            <label>
+                Resultado:
+                <input id="resultado" type="number" placeholder="resultado" readonly>
+            </label>
+            <span id="span3" class="noMostrar">%</span>
+
+            <button id="copy">Copiar</button>
+        </div>
+
+        <div class="embed" style="display: none;">
+            <h2>Desarrollo del cálculo</h2>
+
+            <section class="formula">
+                <h3>Fórmula utilizada</h3>
+                <p id="formulaUsada"></p>
+            </section>
+
+            <section class="pasos">
+                <h3>Paso a paso</h3>
+                <div id="pasosCalculo"></div>
+            </section>
+
+            <section class="interpretacion">
+                <h3>Interpretación</h3>
+                <p id="interpretacionResultado"></p>
+            </section>
+
+            <section class="extras">
+                <h3>Información relacionada</h3>
+                <p id="datosExtra"></p>
+            </section>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="help"></div>
+    <script type="module" src="/tools/porcentajes/main.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

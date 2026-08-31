@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/tools/generador_nombres/style.css">
+    <title>Generador de nombres</title>
+</head>
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+    
+    <div class="container">
+        <h1>Generador de nombres</h1>
+
+        <div class="barra">
+            <div class="barraItem">
+                <label>Presets:</label>
+                <select id="preset">
+                    <option value="fantastico">Fantastico</option>
+                    <option value="medieval">Medieval</option>
+                    <option value="japones">Japones</option>
+                    <option value="egipcio">Egipcio</option>
+                    <option value="cientifico">Científico</option>
+                </select>
+            </div>
+
+            <div class="barraItem">
+                <label id="numSilabas">Cantidad de sílabas: 2</label>
+                <input id="sliderSilabas" type="range" min="1" max="3" value="2">
+            </div>
+        </div>
+
+        <div class="barra">
+            <div class="checkbox">
+                <label for="initEnd">Comenzar/Terminar</label>
+                <input id="initEnd" type="checkbox" value="false">
+            </div>
+
+            <div class="barraItem" id="init">
+                <label>Comenzar con:</label>
+                <input type="text" placeholder="Comenzar con...">
+            </div>
+
+            <div class="barraItem" id="end">
+                <label>Terminar con:</label>
+                <input type="text" placeholder="Terminar con...">
+            </div>
+        </div>
+
+
+        <button id="generar">Generar</button>
+        <div id="nombres" class="escondido">
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="help"></div>
+    <script type="module" src="/tools/generador_nombres/main.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

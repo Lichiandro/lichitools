@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/layout/layout.css">
+    <link rel="stylesheet" href="/tools/conversor_bf/style.css">
+    <title>Conversor Brainfuck</title>
+</head>
+
+<body>
+    <div id="loader"></div>
+    <div id="header"></div>
+
+    <div class="container">
+        <h1>Conversor de Texto/Brainfuck.</h1>
+        
+        <div class="barraSuperior">
+            <select id="modo">
+                <option value="txtToBf">Texto → Brainfuck</option>
+                <option value="bfToTxt">Brainfuck → Texto</option>
+            </select>
+            <div>
+                <label data-tooltip="generar usando bucles" for="optimizar" class="checkbox tip" id="optimizarLabel">
+                    Optimizar
+                    <input name="optimizar" type="checkbox" id="optimizar">
+                </label>
+                <label data-tooltip="saltos de linea automáticos" for="ordenar" class="checkbox tip" id="ordenarLabel">
+                    Ordenar
+                    <input name="ordenar" type="checkbox" id="ordenar">
+                </label>
+            </div>
+            <button id="convertir">Convertir</button>
+            <button data-tooltip="espacio de programación" class="tip" id="fullscreen">>_</button>
+        </div>
+
+        <div id="areas" class="areas">
+            <div>
+                <span id="entrada">Texto:</span>
+                <div class="editor">
+                    <div id="resaltado"></div>
+                    <textarea id="area1" spellcheck="false" placeholder="Texto..."></textarea>
+                </div>
+            </div>
+            <div>
+                <span id="salida">Resultado en Brainfuck:</span>
+                <textarea name="salida" id="area2" placeholder="Resultado en Brainfuck..." readonly></textarea>
+            </div>
+        </div>
+
+        <div class="barraInferior">
+            <details>
+                <summary>Detalles</summary>
+                <p id="caracteres">Caracteres: -</p>
+                <p id="instrucciones">Instrucciones: -</p>
+                <p id="bucles">Bucles: -</p>
+                <p id="ejecuciones">Ejecuciones: -</p>
+            </details>
+            <button id="copy">Copiar</button>
+        </div>
+        <details>
+            <summary>Ejemplos</summary>
+            <p>
+                <button data-tooltip="copiar ejemplo" class="tip" id="ej-a"><span class="icon" data-icon="copy"></span></button>  Hello world!
+            </p>
+            <p>
+                <button data-tooltip="copiar ejemplo" class="tip" id="ej-b"><span class="icon" data-icon="copy"></span></button>  Imprimir números del 0 al 9
+            </p>
+            <p>
+                <button data-tooltip="copiar ejemplo" class="tip" id="ej-c"><span class="icon" data-icon="copy"></span></button>  Calculadora mínima
+            </p>
+            <p>
+                <button data-tooltip="copiar ejemplo" class="tip" id="ej-d"><span class="icon" data-icon="copy"></span></button> LichiBot
+            </p>
+        </details>
+    </div>
+
+    <div id="footer"></div>
+    <div id="help"></div>
+
+    <script src="/tools/conversor_bf/main.js"></script>
+    <script type="module" src="/layout/layout.js"></script>
+</body>
+</html>

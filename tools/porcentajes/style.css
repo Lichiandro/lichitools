@@ -1,0 +1,122 @@
+@media(max-width:600px){
+    #inputs,
+    #panelResultados{
+        flex-direction:column;
+    }
+
+    #btnCalcular{
+        width:100%;
+    }
+}
+
+.container h1{
+    margin-bottom: 15px;
+}
+
+.container h2{
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--color-texto-secundario);
+}
+
+#inputs{
+    display:flex;
+    align-items: center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+#btnCalcular, #inputs label{
+    flex:1;
+}
+
+#copy{
+    width:80px;
+    padding:10px;
+    width: 90px;
+    flex: 0 0 90px;
+    margin: 0;
+}
+
+#panelResultado{
+    display: flex;
+    align-items: end;
+    gap: 15px;
+}
+
+#panelResultado label{
+    flex: 1;
+}
+
+.inputPorcentaje, .outputPorcentaje{
+    flex:1;
+    position:relative;
+}
+
+.inputPorcentaje input{
+    width:100%;
+}
+
+.inputPorcentaje span{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-65%);
+}
+
+.outputPorcentaje span{
+    position:absolute;
+    right:120px;
+    top:60%;
+    transform:translateY(-30%);
+}
+
+.noMostrar{
+    display: none;
+}
+
+#btnCalcular{
+    width: 170px;
+    flex: 0 0 170px;
+    margin: 0;
+}
+
+
+
+#panelResultado label input{
+    width: 100%;
+    margin: 0;
+}
+
+h1::after{
+    content:"";
+    display:block;
+    width:150px;
+    height:4px;
+
+    margin:13px auto 0;
+
+    background:var(--color-boton);
+    border-radius:999px;
+}
+
+.embed h3{
+    margin-bottom: 5px;
+    margin-top: 25px;
+    color: var(--color-boton);
+}
+
+.embed p{
+    margin-bottom: 0px;
+    line-height: 1.6;
+    font-weight: normal;
+    color: var(--color-texto-select);
+}
+
+.embed code{
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--color-textarea);
+    font-family: Consolas, monospace;
+}

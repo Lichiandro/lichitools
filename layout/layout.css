@@ -1,0 +1,806 @@
+/* ===========================
+    TEMAS
+=========================== */
+.tema-claro{
+    --color-fondo: #f7fbfd;
+    --color-secundario: #d5d9e2;
+
+    --color-select: #c5cad4;
+
+    --color-texto: #202024;
+    --color-texto-secundario: #555762;
+    --color-texto-strong: #634bc7;
+
+    --color-textarea: #f0f1f7;
+    --color-textarea-texto: #3f4048;
+    --color-textarea-focus: #7358e1;
+
+    --color-boton: #7358e1;
+    --color-boton-hover: #5e46c4;
+    --color-boton-texto: white;
+    --color-boton-texto-hover: white;
+
+    --color-boton-activo: #4520ab;
+    --color-boton-texto-activo: white;
+}
+
+.tema-oscuro{
+    --color-fondo: #202124;
+    --color-secundario: #2b2d31;
+
+    --color-select: #3a3d42;
+
+    --color-texto: white;
+    --color-texto-secundario: grey;
+    --color-texto-strong: #6a45ff;
+
+    --color-textarea: #1d1f22;
+    --color-textarea-texto: white;
+    --color-textarea-focus: #6851c5;
+
+    --color-boton: #6a45ff;
+    --color-boton-hover: #8869ff;
+    --color-boton-texto: white;
+    --color-boton-texto-hover: white;
+
+    --color-boton-activo: #5b1fff;
+    --color-boton-texto-activo: white;
+}
+
+.tema-contraste{
+    --color-fondo: black;
+    --color-secundario: #111;
+
+    --color-select: black;
+    --color-texto-select: orange;
+
+    --color-texto: yellow;
+    --color-texto-secundario:lime;
+    --color-texto-strong: lime;
+
+    --color-textarea: black;
+    --color-textarea-texto: lime;
+    --color-textarea-borde: lime;
+    --color-textarea-focus: lime;
+
+    --color-boton: yellow;
+    --color-boton-hover: black;
+    --color-boton-texto: black;
+    --color-boton-texto-hover: yellow;
+
+    --color-boton-activo: lime;
+    --color-boton-texto-activo: black;
+}
+
+
+/* ===========================
+   CONFIGURACIÓN GENERAL
+=========================== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+}
+
+
+/* ===========================
+   LOADER
+=========================== */
+#loader{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    color: white;
+    z-index: 999999;
+    opacity: 1;
+    transition: opacity .5s ease;
+}
+
+#loader.oculto{
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loader h1{
+    font-size:3rem;
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{
+        transform:scale(.95);
+        opacity:.7;
+    }
+    to{
+        transform:scale(1.05);
+        opacity:1;
+    }
+}
+
+
+/* ===========================
+   CONTENEDOR
+=========================== */
+.container{
+    width: min(1400px, 90%);
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--color-secundario);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+.container h1{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1::after{
+    content:"";
+    display:block;
+    width:120px;
+    height:4px;
+
+    margin:30px auto 0;
+
+    background:var(--color-boton);
+    border-radius:999px;
+}
+
+.embed{
+    margin-top: 35px;
+    padding: 25px;
+
+    background: var(--color-fondo);
+    border-left: 5px solid var(--color-boton);
+
+    border-radius: 12px;
+}
+
+/* ===========================
+   CONTROLES
+=========================== */
+select, button, textarea, input, details, summary{
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input{
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+select, summary{
+    padding: 12px;
+    margin-bottom: 15px;
+    background: var(--color-select);
+    color: var(--color-texto-select);
+    cursor: pointer;
+}
+
+details{
+    padding: 12px;
+    margin-bottom: -15px;
+    background: var(--color-textarea);
+    color: var(--color-texto-select);
+}
+
+button{
+    padding: 14px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    background: var(--color-boton);
+    color: var(--color-boton-texto);
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover{
+    background: var(--color-boton-hover);
+    color: var(--color-boton-texto-hover);
+}
+
+button:active{
+    transform: scale(.98);
+}
+
+
+/* ===========================
+   TEXTO
+=========================== */
+p{
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+strong{
+    color: var(--color-texto-strong);
+    font-weight: bold;
+}
+
+
+/* ===========================
+   TEXTAREAS
+=========================== */
+textarea{
+    min-height: 120px;
+    resize: vertical;
+    padding: 15px;
+}
+
+textarea, input{
+    margin-bottom: 25px;
+    background: var(--color-textarea);
+    color: var(--color-textarea-texto);
+    border: 1px solid var(--color-textarea-borde);
+    font-family: Consolas, monospace;
+    line-height: 1.5;
+}
+
+textarea:focus, select:focus, input:focus{
+    outline: 2px solid var(--color-textarea-focus);
+}
+
+
+/* ===========================
+   ICONOS
+=========================== */
+.icon{
+    display: block;
+    width: 24px;
+    height: 24px;
+
+    background-color: currentColor;
+
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width:700px){
+    .container{
+        width:95%;
+        padding:20px;
+    }
+
+    .container h1{
+        font-size:1.6rem;
+    }
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 40px;
+
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+#logo h1{
+    margin: 0;
+    font-size: 2.3rem;
+    color: var(--color-boton);
+}
+
+#logo a{
+    color: inherit;
+    text-decoration: none;
+}
+
+#logo h1::after{
+    width:0px;
+    height:0px;
+    margin:0px;
+}
+
+nav{
+    display: flex;
+    gap: 20px;
+}
+
+nav a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-texto);
+    text-decoration: none;
+
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+
+    transition: .2s;
+    white-space: nowrap;
+}
+
+nav a:hover{
+    background-color: var(--color-boton-hover);
+    color: var(--color-boton-texto-hover);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer{
+    margin-top: 60px;
+    padding: 30px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+footer span, footer #toolNombre{
+    color: var(--color-boton-activo);
+}
+
+footer section{
+    margin-bottom: 20px;
+}
+
+footer h3{
+    margin-bottom: 10px;
+}
+
+footer p{
+    margin: 5px 0;
+}
+
+footer hr{
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #555;
+}
+
+footer div{
+    display: flex;
+    flex:1;
+    align-items: center;
+    justify-content: center;
+}
+
+footer div section{
+    flex:1;
+}
+
+#listaRedes{
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+}
+
+#listaRedes a{
+    color: var(--color-texto-strong);
+    text-decoration: none;
+}
+
+#listaRedes a span{
+    width: 25px;
+    height: 25px;
+}
+
+#listaRelacionadas{
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+#listaRelacionadas li{
+    margin-bottom: 8px;
+}
+
+#listaRelacionadas a{
+    color: var(--color-texto-strong);
+    text-decoration: none;
+}
+
+#listaRelacionadas a:hover, #listaRedes a:hover{
+    text-decoration: underline;
+}
+
+#footerInfo{
+    text-align: center;
+    opacity: .75;
+}
+
+
+/* ===========================
+   POPUP
+=========================== */
+.popup{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--color-boton);
+    color:var(--color-boton-texto);
+    padding:12px 22px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+    opacity:0;
+    transition:.3s;
+    pointer-events:none;
+    z-index:9999;
+}
+
+.popup.mostrar{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+
+#helpButton{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    font-size:28px;
+    margin:0;
+    z-index:999;
+
+    display: none;
+}
+
+#helpPopup{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.5);
+    z-index:1001;
+}
+
+#helpPopup.visible{
+    display:flex;
+}
+
+#helpBox{
+    width:min(700px,90%);
+    padding:30px;
+    border-radius:12px;
+    background:var(--color-secundario);
+}
+
+#helpClose{
+    float:right;
+    width:35px;
+    height:35px;
+    margin:0;
+
+    display: flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#helpTitle{
+    color: var(--color-boton-activo);
+}
+
+#helpInfo{
+    margin-top:25px;
+    color:var(--color-texto);
+    text-align:justify;
+}
+
+#helpInfo p{
+    margin-top:20px;
+}
+
+#helpInfo ul{
+    margin:15px 0;
+    padding-left:25px;
+}
+
+#helpInfo li{
+    margin-bottom:5px;
+}
+
+#helpPopup h1::after{
+    content:"";
+    display:block;
+    width:150px;
+    height:4px;
+
+    margin:13px auto 0;
+
+    background:var(--color-boton);
+    border-radius:999px;
+}
+
+
+/* ===========================
+   SLIDERS
+=========================== */
+input[type="range"]{
+    appearance:none;
+    -webkit-appearance:none;
+
+    width:100%;
+    height:8px;
+    margin:15px 0 25px;
+
+    background:var(--color-textarea);
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+}
+
+/* Barra recorrida (Chrome) */
+input[type="range"]::-webkit-slider-runnable-track{
+    height:8px;
+    background:var(--color-textarea);
+    border-radius:999px;
+}
+
+/* Círculo */
+input[type="range"]::-webkit-slider-thumb{
+    appearance:none;
+    -webkit-appearance:none;
+    width:20px;
+    height:20px;
+    margin-top:-6px;
+    border-radius:50%;
+    border:none;
+    background:var(--color-boton);
+    transition:.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover{
+    transform:scale(1.15);
+    background:var(--color-texto-strong);
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-track{
+    height:8px;
+    background:var(--color-textarea);
+    border-radius:999px;
+}
+
+input[type="range"]::-moz-range-thumb{
+    width:20px;
+    height:20px;
+    border:none;
+    border-radius:50%;
+    background:var(--color-boton);
+    cursor:pointer;
+}
+
+
+/* ===========================
+   CHECKBOX
+=========================== */
+input[type="checkbox"]{
+    appearance:none;
+    -webkit-appearance:none;
+    width:22px;
+    height:22px;
+    margin:0;
+    border:2px solid var(--color-boton);
+    border-radius:6px;
+    background:var(--color-textarea);
+    cursor:pointer;
+    transition:.2s;
+    position:relative;
+}
+
+input[type="checkbox"]:hover{
+    transform:scale(1.05);
+}
+
+input[type="checkbox"]:checked{
+    background:var(--color-boton);
+}
+
+input[type="checkbox"]:checked::after{
+    content:"✓";
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--color-boton-texto);
+    font-weight:bold;
+    font-size:15px;
+}
+
+/* ===========================
+   RADIO BUTTON
+=========================== */
+input[type="radio"]{
+    appearance:none;
+    -webkit-appearance:none;
+
+    width:22px;
+    height:22px;
+    margin:0;
+
+    border:2px solid var(--color-boton);
+    border-radius:50%;
+
+    background:var(--color-textarea);
+    cursor:pointer;
+
+    transition:.2s;
+    position:relative;
+}
+
+input[type="radio"]:hover{
+    transform:scale(1.05);
+}
+
+input[type="radio"]:checked{
+    background:var(--color-textarea);
+}
+
+input[type="radio"]:checked::after{
+    content:"";
+    position:absolute;
+
+    width:10px;
+    height:10px;
+
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+
+    border-radius:50%;
+    background:var(--color-boton);
+}
+
+/* ===========================
+   TABS
+=========================== */
+#tabs{
+    width: min(1400px, calc(90% - 60px));
+    margin:40px auto -40px;
+    display:flex;
+    flex-direction: row;
+    gap:6px;
+}
+
+#tabs button{
+    flex: 1;
+    width:auto;
+    margin:0;
+    padding:12px 18px;
+    border-radius:12px 12px 0 0;
+    padding: 12px 18px;
+    transition: .2s;
+}
+
+#tabs button.activo{
+    padding-top: 17px;
+    margin-top: -8px;
+    background: var(--color-boton-activo);
+    color: var(--color-boton-texto-activo);
+}
+
+
+/* ===========================
+   CARRUSEL
+=========================== */
+.marquee{
+    width: 75%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.track{
+    display:flex;
+    width:max-content;
+    animation:scroll 35s linear infinite;
+}
+
+.track span{
+    font-size:1.2rem;
+    flex-shrink:0;
+    white-space:nowrap;
+    padding-right:60px;
+}
+
+@keyframes scroll{
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(calc(-100% / 2));
+    }
+}
+
+
+/* ===========================
+   ELEMENTOS BLOQUEADOS
+=========================== */
+
+input:disabled, textarea:disabled, select:disabled, button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.bloqueado {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* ===========================
+   TOOLTIPS
+=========================== */
+.tip{
+    position:relative;
+}
+
+.tip::after{
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translate(-50%);
+
+    padding: 5px 8px;
+    line-height: 1.2;
+
+    border-radius: 3px;
+    color: var(--color-texto);
+    background-color: var(--color-secundario);
+    font-size: 12px;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+}
+
+.tip:not(.bloqueado):hover::after{
+    opacity: 1;
+}
+
+/* ===========================
+   SCREENSAVER
+=========================== */
+#screensaverOverlay{
+    position:fixed;
+    inset:0;
+    z-index:999998;
+
+    display:none;
+
+    background:black;
+}
+
+#screensaverOverlay.activo{
+    display:block;
+}
