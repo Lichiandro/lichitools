@@ -14,6 +14,12 @@ await Promise.all([
     cargar("help", "/lichitools/layout/components/help.html")
 ]);
 
+const nav = document.getElementById("navbar");
+const menu = document.getElementById("desplegar-menu");
+
+menu.addEventListener("click", () => {
+    nav.classList.toggle("abierto");
+})
 
 /* ===========================
    TOOLS RELACIONADAS
@@ -148,3 +154,15 @@ document.querySelectorAll("[data-icon]").forEach(icon => {
     icon.style.maskImage = `url("/lichitools/layout/assets/${file}.svg")`;
     icon.style.webkitMaskImage = `url("/lichitools/layout/assets/${file}.svg")`;
 });
+
+
+const rvTag = document.querySelectorAll("rv");
+
+if (rvTag){
+    rvTag.forEach(rv => {
+        rv.addEventListener("click", () => {
+            rv.textContent = rv.dataset.rv;
+            rv.classList.add("revealed");
+        })
+    });
+}

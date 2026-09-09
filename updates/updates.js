@@ -6,7 +6,7 @@ function randomNum(min, max) {
 
 const contenedor = document.getElementById("updatesContainer");
 
-updates.forEach(update => {
+updates.reverse().forEach(update => {
     const card = document.createElement("div");
     card.className = "embed";
 
@@ -63,9 +63,10 @@ updates.forEach(update => {
     card.innerHTML = `
     <div>
         <div class="top">
-            <p>Versión: <strong>${update.version}</strong></p>
+            <p>Versión: <strong class="tip" data-tooltip="número de versión">${update.version}</strong></p>
+            <p><strong>${update.fecha}</strong></p>
         </div>
-
+            
         <h2 class="updateName">${update.nombre}</h2>
 
         ${listaFunciones}
@@ -80,8 +81,6 @@ updates.forEach(update => {
 
         <p><strong class="tip" data-tooltip="desarrollador principal">Lichiandro</strong></p>
     </div>
-
-    <p><strong>${update.fecha}</strong></p>
 
     <div class='gif-content'>
         <img class='lichi-gif' src='/lichitools/layout/assets/cat${createGif}.gif' alt='gato bailando'>

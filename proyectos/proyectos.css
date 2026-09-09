@@ -35,6 +35,11 @@
     color: var(--color-boton-texto-activo);
 }
 
+#disclaimer{
+    color: var(--color-texto-secundario);
+    margin-bottom: 50px;
+}
+
 .toolInfo{
     flex:1;
     width:100%;
@@ -87,6 +92,7 @@
 
 .toolCard p{
     color:var(--color-texto-secundario);
+    margin-bottom: 10px;
 }
 
 #toolsContainer.lista{

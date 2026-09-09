@@ -6,7 +6,7 @@
     gap: 50px;
 }
 
-p{
+.embed p{
     font-size: 1.1rem;
     color: var(--color-texto-secundario);
 }
@@ -100,4 +100,74 @@ hr{
     z-index:999;
 
     transition: .2s;
+}
+
+@media(max-width: 768px){
+    .container, .embed{
+        padding: 15px;
+    }
+
+    #subir, .embed{
+        display:none;
+    }
+
+    .meTab{
+        display: block;
+    }
+
+    .content{
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    .txt-content {
+        gap: 10px;
+        order: -1;
+    }
+
+    .gif-content {
+        transform: translateY(0px);
+    }
+
+    @keyframes giros {
+        0% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+
+        50% {
+            transform: translate(50%) rotate(35deg);
+        }
+
+        100% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+    }
+
+    .lichi-gif {    
+        width: 150px;
+        height: 150px;
+    }
+
+    #tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    #tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    #tabs button {
+        flex: 0 0 auto;
+        border-radius: 12px;
+    }
+}
+
+.mmm{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

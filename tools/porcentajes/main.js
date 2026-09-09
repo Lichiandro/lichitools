@@ -41,7 +41,7 @@ function cambioCalculo(id){
     switch(id){
         case "porcentajeDe":
             titulo.innerHTML = "Porcentaje de un número";
-            subtitulo.innerHTML = "Calcula cuánto representa un porcentaje de un número.";
+            subtitulo.innerHTML = "Calculá cuánto representa un porcentaje";
             label1.innerHTML = "Porcentaje:";
             label2.innerHTML = "de:";
             a.placeholder = "Porcentaje %...";
@@ -51,7 +51,7 @@ function cambioCalculo(id){
 
         case "porcentajeEs":
             titulo.innerHTML = "¿Qué porcentaje es este número?";
-            subtitulo.innerHTML = "Calcula qué porcentaje representa un número respecto a otro.";
+            subtitulo.innerHTML = "Descubrí qué porcentaje representa un número";
             label1.innerHTML = "Número:";
             label2.innerHTML = "de:";
             a.placeholder = "Primer número...";
@@ -60,8 +60,8 @@ function cambioCalculo(id){
             break;
 
         case "aumento":
-            titulo.innerHTML = "Suma de porcentajes";
-            subtitulo.innerHTML = "Aumenta un número aplicando un porcentaje.";
+            titulo.innerHTML = "Aumentar un número";
+            subtitulo.innerHTML = "Sumale un porcentaje a un valor";
             label1.innerHTML = "Número:";
             label2.innerHTML = "se le suma:";
             a.placeholder = "Número...";
@@ -70,8 +70,8 @@ function cambioCalculo(id){
             break;
 
         case "disminucion":
-            titulo.innerHTML = "Resta de porcentajes";
-            subtitulo.innerHTML = "Disminuye un número aplicando un porcentaje.";
+            titulo.innerHTML = "Dsiminuir un número";
+            subtitulo.innerHTML = "Restale un porcentaje a un valor";
             label1.innerHTML = "Número:";
             label2.innerHTML = "se le resta:";
             a.placeholder = "Número...";
@@ -80,8 +80,8 @@ function cambioCalculo(id){
             break;
 
         case "diferencia":
-            titulo.innerHTML = "Calcula la diferencia de porcentajes";
-            subtitulo.innerHTML = "Compara dos números y calcula el porcentaje de aumento o disminución entre ellos.";
+            titulo.innerHTML = "Cambio porcentual";
+            subtitulo.innerHTML = "Calculá cuánto aumentó o disminuyó un valor";
             label1.innerHTML = "Diferencia entre:";
             label2.innerHTML = "y:";
             a.placeholder = "Primer número...";
@@ -97,22 +97,31 @@ function calcular(id){
         case "porcentajeDe":
             resultado.value = Number(a.value) * (Number(b.value) / 100);
             desarrollo = {
-                formula: ["(Número / 100) * Porcentaje"],
-                pasos:[
-                    `Sustituyendo valores: (${b.value} / 100) * ${a.value}`,
-                    `Resolviendo el parentesis: (${Number(b.value)/100}) * ${a.value}`,
-                    `Resultado final: ${resultado.value}`
+                formula: [
+                    "Parte = (Porcentaje / 100) × Número"
                 ],
-                interpretacion:[
-                    `La fórmula divide el número en 100 partes iguales, obteniendo el valor del 1%`,
-                    `Se multiplica el valor de 1% (${Number(b.value)/100}) por ${a.value}`,
-                    `El resultado de esta multiplicación es el ${a.value}% de ${b.value}`,
-                    `El ${a.value}% de ${b.value} es ${resultado.value}`
+
+                pasos: [
+                    `Queremos calcular el ${a.value}% de ${b.value}.`,
+                    `${a.value}% significa ${a.value} de cada 100 partes, por eso dividimos ${a.value} entre 100.`,
+                    `${a.value} / 100 = ${Number(a.value) / 100}.`,
+                    `Ahora multiplicamos ese valor por ${b.value} para obtener el ${a.value}% del número.`,
+                    `${Number(a.value) / 100} × ${b.value} = ${resultado.value}.`,
+                    `Resultado final: ${resultado.value}.`
                 ],
-                extras:[
-                    "La formula más utilizada es <strong>(Número * Porcentaje) / 100</strong>, pero la formula que se utilizó aquí suele ser más intuitiva/fácil de seguir.",
-                    `1% de ${b.value} = ${Number(b.value)/100}`,
-                    `1% de ${a.value} = ${Number(a.value)/100}`
+
+                interpretacion: [
+                    `El ${100}% de ${b.value} representa el número completo.`,
+                    `El 1% de ${b.value} vale ${Number(b.value) / 100}.`,
+                    `Si tomamos ${a.value} veces un 1%, obtenemos ${resultado.value}.`,
+                    `Por lo tanto, el ${a.value}% de ${b.value} es ${resultado.value}.`
+                ],
+                extras: [
+                    `El número de referencia es ${b.value}, que representa el 100%.`,
+                    `El 1% de ${b.value} vale ${Number(b.value) / 100}.`,
+                    `El ${a.value}% representa ${resultado.value} de ${b.value}.`,
+                    `Para comprobar el resultado, podemos calcular ${resultado.value} / ${b.value} × 100 = ${resultado.value / Number(b.value) * 100}%.`,
+                    `La fórmula equivalente es (${b.value} × ${a.value}) / 100.`
                 ]
             }
             break;
@@ -120,27 +129,36 @@ function calcular(id){
         case "porcentajeEs":
             resultado.value = (Number(a.value) / Number(b.value)) * 100;
             desarrollo = {
-                formula:[
-                    "(Número A / Número B) × 100"
+                formula: [
+                    "Porcentaje = (Número A / Número B) × 100"
                 ],
 
-                pasos:[
-                    `Sustituyendo valores: (${a.value} / ${b.value}) × 100`,
-                    `Calculando la división: ${Number(a.value) / Number(b.value)} × 100`,
-                    `Resultado final: ${resultado.value}%`
+                pasos: [
+                    `Queremos saber qué porcentaje representa ${a.value} respecto de ${b.value}.`,
+                    `Primero dividimos ${a.value} entre ${b.value} para comparar ambos números.`,
+                    `${a.value} / ${b.value} = ${Number(a.value) / Number(b.value)}.`,
+                    `El resultado ${Number(a.value) / Number(b.value)} indica qué parte de ${b.value} representa ${a.value}.`,
+                    `Multiplicamos esa proporción por 100 para expresarla como porcentaje.`,
+                    `${Number(a.value) / Number(b.value)} × 100 = ${resultado.value}%.`,
+                    `Resultado final: ${resultado.value}%.`
                 ],
 
-                interpretacion:[
-                    `Primero se calcula qué parte del número B representa el número A.`,
-                    `La división da como resultado un número decimal entre 0 y 1 (o mayor que 1 si A es mayor que B).`,
-                    `Ese decimal se multiplica por 100 para convertirlo en un porcentaje.`,
-                    `${a.value} representa el ${resultado.value}% de ${b.value}.`
+                interpretacion: [
+                    `${b.value} representa el 100%, porque es el número que estamos tomando como referencia.`,
+                    `Al dividir ${a.value} entre ${b.value}, averiguamos qué parte del número de referencia representa ${a.value}.`,
+                    `La división da como resultado ${Number(a.value) / Number(b.value)}.`,
+                    `Al multiplicar por 100, convertimos esa proporción en porcentaje.`,
+                    `Por lo tanto, ${a.value} representa el ${resultado.value}% de ${b.value}.`
                 ],
 
-                extras:[
-                    "Si el resultado es 100%, ambos números son iguales.",
-                    "Si el resultado es menor que 100%, el número A es menor que el número B.",
-                    "Si el resultado es mayor que 100%, el número A es mayor que el número B."
+                extras: [
+                    `Si el resultado es 100%, significa que ${a.value} y ${b.value} son iguales.`,
+                    resultado.value < 100
+                        ? `Como el resultado es menor que 100%, ${a.value} es menor que ${b.value}.`
+                        : resultado.value > 100
+                            ? `Como el resultado es mayor que 100%, ${a.value} es mayor que ${b.value}.`
+                            : `Como el resultado es 100%, ambos números son iguales.`,
+                    `El segundo número (${b.value}), que usamos como referencia, representa el 100%.`
                 ]
             }
             break;
@@ -148,29 +166,37 @@ function calcular(id){
         case "aumento":
             resultado.value = Number(a.value) + ((Number(a.value) /100) * Number(b.value));
             desarrollo = {
-                formula:[
-                    "Número + [(Número / 100) × Porcentaje]"
+                formula: [
+                    "Resultado = Número + (Número × Porcentaje / 100)"
                 ],
 
-                pasos:[
-                    `Sustituyendo valores: ${a.value} + [(${a.value} / 100) × ${b.value}]`,
-                    `Calculando el 1%: ${a.value} + [${Number(a.value) / 100} × ${b.value}]`,
-                    `Calculando el aumento: ${a.value} + ${((Number(a.value) / 100) * Number(b.value))}`,
-                    `Resultado final: ${resultado.value}`
+                pasos: [
+                    `Tenemos un número original de ${a.value} y queremos aumentarlo un ${b.value}%.`,
+                    `Primero necesitamos averiguar cuánto representa el ${b.value}% de ${a.value}.`,
+                    `Para hacerlo, calculamos el 1% dividiendo ${a.value} entre 100.`,
+                    `${a.value} / 100 = ${Number(a.value) / 100}.`,
+                    `Ahora multiplicamos el valor del 1% por ${b.value} para obtener el ${b.value}%.`,
+                    `${Number(a.value) / 100} × ${b.value} = ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `El aumento es de ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Como queremos aumentar el número, sumamos ese aumento al valor original.`,
+                    `${a.value} + ${((Number(a.value) / 100) * Number(b.value))} = ${resultado.value}.`,
+                    `Resultado final: ${resultado.value}.`
                 ],
 
-                interpretacion:[
-                    `Primero se calcula cuánto vale el 1% de ${a.value}.`,
-                    `Ese valor se multiplica por ${b.value} para obtener el ${b.value}% del número.`,
-                    `El ${b.value}% de ${a.value} es ${((Number(a.value) / 100) * Number(b.value))}.`,
-                    `Como se trata de un aumento, ese valor se suma al número original.`,
-                    `${a.value} + ${((Number(a.value) / 100) * Number(b.value))} = ${resultado.value}.`
+                interpretacion: [
+                    `El ${100}% de ${a.value} es ${a.value}, es decir, el número completo.`,
+                    `El 1% de ${a.value} vale ${Number(a.value) / 100}.`,
+                    `Al tomar ${b.value} de esas partes del 1%, obtenemos un aumento de ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Como se trata de un aumento, ese valor se agrega al número original.`,
+                    `Por eso, después de aumentar ${a.value} un ${b.value}%, obtenemos ${resultado.value}.`
                 ],
 
-                extras:[
-                    `El aumento aplicado es de ${((Number(a.value) / 100) * Number(b.value))}.`,
-                    `El número original era ${a.value}.`,
-                    `Después del aumento pasó a ser ${resultado.value}.`
+                extras: [
+                    `Número original: ${a.value}.`,
+                    `Porcentaje de aumento: ${b.value}%.`,
+                    `Cantidad que se agregó: ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Nuevo valor después del aumento: ${resultado.value}.`,
+                    `Un aumento del 0% no modifica el número original.`
                 ]
             }
             break;
@@ -178,29 +204,37 @@ function calcular(id){
         case "disminucion":
             resultado.value = Number(a.value) - ((Number(a.value) /100) * Number(b.value));
             desarrollo = {
-                formula:[
-                    "Número - [(Número / 100) × Porcentaje]"
+                formula: [
+                    "Resultado = Número - (Número × Porcentaje / 100)"
                 ],
 
-                pasos:[
-                    `Sustituyendo valores: ${a.value} - [(${a.value} / 100) × ${b.value}]`,
-                    `Calculando el 1%: ${a.value} - [${Number(a.value) / 100} × ${b.value}]`,
-                    `Calculando la resta: ${a.value} - ${((Number(a.value) / 100) * Number(b.value))}`,
-                    `Resultado final: ${resultado.value}`
+                pasos: [
+                    `Tenemos un número original de ${a.value} y queremos disminuirlo un ${b.value}%.`,
+                    `Primero necesitamos averiguar cuánto representa el ${b.value}% de ${a.value}.`,
+                    `Para hacerlo, calculamos el 1% dividiendo ${a.value} entre 100.`,
+                    `${a.value} / 100 = ${Number(a.value) / 100}.`,
+                    `Ahora multiplicamos el valor del 1% por ${b.value} para obtener el ${b.value}%.`,
+                    `${Number(a.value) / 100} × ${b.value} = ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `La disminución es de ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Como queremos disminuir el número, restamos esa cantidad al valor original.`,
+                    `${a.value} - ${((Number(a.value) / 100) * Number(b.value))} = ${resultado.value}.`,
+                    `Resultado final: ${resultado.value}.`
                 ],
 
-                interpretacion:[
-                    `Primero se calcula cuánto vale el 1% de ${a.value}.`,
-                    `Ese valor se multiplica por ${b.value} para obtener el ${b.value}% del número.`,
-                    `El ${b.value}% de ${a.value} es ${((Number(a.value) / 100) * Number(b.value))}.`,
-                    `Como se trata de una sustracción, ese valor se resta al número original.`,
-                    `${a.value} - ${((Number(a.value) / 100) * Number(b.value))} = ${resultado.value}.`
+                interpretacion: [
+                    `El ${100}% de ${a.value} es ${a.value}, es decir, el número completo.`,
+                    `El 1% de ${a.value} vale ${Number(a.value) / 100}.`,
+                    `Al tomar ${b.value} de esas partes del 1%, obtenemos una disminución de ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Como se trata de una disminución, esa cantidad se quita del número original.`,
+                    `Por eso, después de disminuir ${a.value} un ${b.value}%, obtenemos ${resultado.value}.`
                 ],
 
-                extras:[
-                    `La resta aplicada es de ${((Number(a.value) / 100) * Number(b.value))}.`,
-                    `El número original era ${a.value}.`,
-                    `Después de la disminución pasó a ser ${resultado.value}.`
+                extras: [
+                    `Número original: ${a.value}.`,
+                    `Porcentaje de disminución: ${b.value}%.`,
+                    `Cantidad que se quitó: ${((Number(a.value) / 100) * Number(b.value))}.`,
+                    `Nuevo valor después de la disminución: ${resultado.value}.`,
+                    `Una disminución del 0% no modifica el número original.`
                 ]
             }
             break;
@@ -208,31 +242,41 @@ function calcular(id){
         case "diferencia":
             resultado.value = ((Number(b.value) - Number(a.value)) / Number(a.value)) * 100;
             desarrollo = {
-                formula:[
-                    "[(Número final - Número inicial) / Número inicial] × 100"
+                formula: [
+                    "Cambio porcentual = [(Valor final - Valor inicial) / Valor inicial] × 100"
                 ],
 
-                pasos:[
-                    `Sustituyendo valores: [(${b.value} - ${a.value}) / ${a.value}] × 100`,
-                    `Calculando la diferencia: ${Number(b.value) - Number(a.value)} / ${a.value}`,
-                    `Calculando la división: ${(Number(b.value) - Number(a.value)) / Number(a.value)} × 100`,
-                    `Resultado final: ${resultado.value}%`
+                pasos: [
+                    `El valor inicial es ${a.value} y el valor final es ${b.value}.`,
+                    `Primero calculamos cuánto cambió el valor: ${b.value} - ${a.value} = ${Number(b.value) - Number(a.value)}.`,
+                    `Ahora comparamos ese cambio con el valor inicial: ${Number(b.value) - Number(a.value)} / ${a.value} = ${(Number(b.value) - Number(a.value)) / Number(a.value)}.`,
+                    `Esto nos indica qué parte del valor inicial representa el cambio.`,
+                    `Multiplicamos por 100 para convertir esa proporción en porcentaje.`,
+                    `${(Number(b.value) - Number(a.value)) / Number(a.value)} × 100 = ${resultado.value}%.`,
+                    `Resultado final: ${resultado.value}%.`
                 ],
 
-                interpretacion:[
-                    `Primero se calcula cuánto cambió el número original.`,
-                    `El cambio obtenido es ${Number(b.value) - Number(a.value)}.`,
-                    `Ese cambio se divide por el valor inicial (${a.value}) para saber qué fracción representa del número original.`,
-                    `Finalmente, el resultado se multiplica por 100 para expresarlo como un porcentaje.`,
-                    `El cambio porcentual entre ${a.value} y ${b.value} es ${resultado.value}%.`
+                interpretacion: [
+                    `El valor pasó de ${a.value} a ${b.value}.`,
+                    `El cambio fue de ${Number(b.value) - Number(a.value)}.`,
+                    `Ese cambio representa el ${resultado.value}% del valor inicial.`,
+                    resultado.value > 0
+                        ? `Como el porcentaje es positivo, hubo un aumento.`
+                        : resultado.value < 0
+                            ? `Como el porcentaje es negativo, hubo una disminución.`
+                            : `Como el porcentaje es 0%, no hubo ningún cambio.`,
+                    `Por lo tanto, el cambio porcentual fue del ${resultado.value}%.`
                 ],
-
-                extras:[
+                extras: [
                     `Cambio absoluto: ${Number(b.value) - Number(a.value)}.`,
-                    resultado.value >= 0
-                        ? "El resultado es positivo, por lo tanto representa un aumento."
-                        : "El resultado es negativo, por lo tanto representa una disminución.",
-                    "Un resultado de 0% significa que ambos números son iguales."
+                    `Cambio porcentual: ${resultado.value}%.`,
+                    `El cambio porcentual siempre toma como referencia el valor inicial (${a.value}).`,
+                    resultado.value > 0
+                        ? `El resultado es positivo, por lo tanto el valor aumentó.`
+                        : resultado.value < 0
+                            ? `El resultado es negativo, por lo tanto el valor disminuyó.`
+                            : `El resultado es 0%, por lo tanto no hubo ningún cambio.`,
+                    `Importante: ${Number(b.value) - Number(a.value)} es cuánto cambió el valor, mientras que ${resultado.value}% indica cuánto representa ese cambio respecto del valor inicial.`
                 ]
             }
             break;

@@ -25,5 +25,43 @@ textarea{
 
 .botones{
     width: 100%;
-    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .barraSuperior, .barraInferior {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+    .barraSuperior button, .barraInferior button {
+        flex: 1;
+        width: auto;
+    }
+
+    .areas {
+        flex-direction: column;
+    }
+
+    .areas div {
+        width: 100%;
+    }
+
+    .audio {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .botones{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .botones button{
+        flex: 1;
+    }
 }

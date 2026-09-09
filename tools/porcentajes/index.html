@@ -12,11 +12,11 @@
     <div id="header"></div>
 
     <div id="tabs">
-        <button id="porcentajeDe" class="activo">% de X</button>
-        <button id="porcentajeEs">% que es</button>
-        <button id="aumento">+ %</button>
-        <button id="disminucion">- %</button>
-        <button id="diferencia">Cambio %</button>
+        <button id="porcentajeDe" class="activo">Porcentaje de un número</button>
+        <button id="porcentajeEs">¿Qué porcentaje es?</button>
+        <button id="aumento">Aumentar un número</button>
+        <button id="disminucion">Disminuir un número</button>
+        <button id="diferencia">Cambio porcentual</button>
     </div>
     
     <div class="container">
@@ -39,13 +39,15 @@
 
         <div id="panelResultado" class="outputPorcentaje">
             <button id="btnCalcular">Calcular</button>
-            <label>
-                Resultado:
-                <input id="resultado" type="number" placeholder="resultado" readonly>
-            </label>
-            <span id="span3" class="noMostrar">%</span>
+            <div>
+                <label>
+                    Resultado:
+                    <input id="resultado" type="number" placeholder="resultado" readonly>
+                </label>
+                <span id="span3" class="noMostrar">%</span>
 
-            <button id="copy">Copiar</button>
+                <button id="copy">Copiar</button>
+            </div>
         </div>
 
         <div class="embed" style="display: none;">

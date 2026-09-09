@@ -1,32 +1,19 @@
-document.getElementById("btn-a").addEventListener("click", () => {
-    document.getElementById("tab-a").scrollIntoView({
-        behavior: "smooth", block: "center"
-    });
-});
+const tabs = document.querySelectorAll("#tabs button");
+const containers = document.querySelectorAll("#sobre-mi section");
 
-document.getElementById("btn-b").addEventListener("click", () => {
-    document.getElementById("tab-b").scrollIntoView({
-        behavior: "smooth", block: "center"
-    });
-});
+tabs.forEach(tab =>
+    tab.addEventListener("click", () => {
+        containers.forEach(c => c.classList.remove("meTab"));
 
-document.getElementById("btn-c").addEventListener("click", () => {
-    document.getElementById("tab-c").scrollIntoView({
-        behavior: "smooth", block: "center"
-    });
-});
+        const container = document.getElementById(tab.dataset.link);
+        container.classList.add("meTab");
 
-document.getElementById("btn-d").addEventListener("click", () => {
-    document.getElementById("tab-d").scrollIntoView({
-        behavior: "smooth", block: "center"
-    });
-});
+        container.scrollIntoView({
+            behavior: "smooth", block: "center"
+        });
+    })
+);
 
-document.getElementById("btn-e").addEventListener("click", () => {
-    document.getElementById("tab-e").scrollIntoView({
-        behavior: "smooth", block: "center"
-    });
-});
 
 document.getElementById("subir").addEventListener("click", () => {
     document.getElementById("body").scrollIntoView({

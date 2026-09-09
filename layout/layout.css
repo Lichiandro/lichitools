@@ -76,17 +76,24 @@
 /* ===========================
    CONFIGURACIÓN GENERAL
 =========================== */
-*{
-    margin: 0;
-    padding: 0;
+* {
     box-sizing: border-box;
 }
 
-body{
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--color-fondo);
     color: var(--color-texto);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 
@@ -131,39 +138,36 @@ body{
 /* ===========================
    CONTENEDOR
 =========================== */
-.container{
-    width: min(1400px, 90%);
+.container {
+    width: 90%;
+    max-width: 100%;
     margin: 40px auto;
     padding: 30px;
     background: var(--color-secundario);
     border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0,0,0,.3);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .3);
 }
 
-.container h1{
+.container h1 {
     text-align: center;
     margin-bottom: 30px;
 }
 
-h1::after{
-    content:"";
-    display:block;
-    width:120px;
-    height:4px;
-
-    margin:30px auto 0;
-
-    background:var(--color-boton);
-    border-radius:999px;
+h1::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 4px;
+    margin: 30px auto 0;
+    background: var(--color-boton);
+    border-radius: 999px;
 }
 
-.embed{
+.embed {
     margin-top: 35px;
     padding: 25px;
-
     background: var(--color-fondo);
     border-left: 5px solid var(--color-boton);
-
     border-radius: 12px;
 }
 
@@ -276,21 +280,6 @@ textarea:focus, select:focus, input:focus{
 
 
 /* ===========================
-   RESPONSIVE
-=========================== */
-@media (max-width:700px){
-    .container{
-        width:95%;
-        padding:20px;
-    }
-
-    .container h1{
-        font-size:1.6rem;
-    }
-}
-
-
-/* ===========================
    HEADER
 =========================== */
 header{
@@ -304,6 +293,11 @@ header{
     color: var(--color-texto);
 
     box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+#logo {
+    display: flex;
+    align-items: center;
 }
 
 #logo h1{
@@ -348,6 +342,7 @@ nav a:hover{
     color: var(--color-boton-texto-hover);
 }
 
+
 /* ===========================
    FOOTER
 =========================== */
@@ -375,7 +370,7 @@ footer p{
     margin: 5px 0;
 }
 
-footer hr{
+footer hr, footer > div > hr{
     margin: 20px 0;
     border: none;
     border-top: 1px solid #555;
@@ -385,11 +380,14 @@ footer div{
     display: flex;
     flex:1;
     align-items: center;
-    justify-content: center;
 }
 
 footer div section{
     flex:1;
+}
+
+footer > div > hr{
+    display: none;
 }
 
 #listaRedes{
@@ -803,4 +801,201 @@ input:disabled, textarea:disabled, select:disabled, button:disabled{
 
 #screensaverOverlay.activo{
     display:block;
+}
+
+
+#desplegar-menu{
+    display: none;
+}
+
+
+
+/* ===========================
+   SECRETOS
+=========================== */
+.no-sel{
+    user-select: none;
+}
+
+rv{
+    cursor: pointer;
+    transition: .5s;
+}
+
+rv:active:not(.revealed) {
+    font-size: 125%;
+}
+
+.revealed{
+    user-select: text;
+    cursor: initial;
+    white-space: pre;
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px){
+    /*========== GENERAL ==========*/
+    .container {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .container h1 {
+        margin-bottom: 15px;
+    }
+
+
+    /*========== NAVBAR ==========*/
+    #desplegar-menu{
+        display: block;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    #logo {
+        width: 100%;
+        height: 100%;
+    }
+
+    #logo > a, #logo > button {
+        flex: 1;
+    }
+
+    nav{
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transform: translateY(10px);
+        transition:
+            max-height 0.5s ease,
+            transform 0.5s ease,
+            opacity 0.5s ease;
+
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 5px;
+        gap: 4px;
+    }
+
+    nav.abierto{
+        opacity: 1;
+        max-height: 500px;
+        transform: translateY(0);
+    }
+
+    nav a{
+        font-size: 14px;
+    }
+
+    #logo{
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #logo > a{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 25px;
+    }
+
+    #logo > a > h1{
+        flex: 1;
+        font-size: 40px;
+        margin: 0;
+    }
+
+    #desplegar-menu{
+        display: flex;
+        justify-content:center;
+        align-items:center;
+        background-color: rgba(0, 0, 0, 0);
+        color: var(--color-texto);
+        text-decoration: none;
+
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 24px;
+
+        transition: .2s;
+        white-space: nowrap;
+    }
+
+    #desplegar-menu:hover{
+        background-color: var(--color-boton-hover);
+        color: var(--color-boton-texto-hover);
+    }
+    
+    
+    /*========== FOOTER ==========*/
+    footer :first-child{
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    footer select{
+        align-items: start;
+    }
+
+    footer > div > hr{
+        display: block;
+        width: 100%;
+    }
+
+    #toolInfo p{
+        display: flex;
+        gap: 5px;
+    }
+
+    #toolNombre{
+        font-size: 2.5vh;
+    }
+
+    footer div{
+        display: flex;
+        flex:1;
+        align-items: flex-start;
+    }
+
+
+    /*========== FOOTER ==========*/
+    #browser-container{
+        flex-direction: column;
+    }
+
+    #selectorTag{
+        flex: 1;
+    }
+
+
+
+
+    #tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    #tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    #tabs button {
+        flex: 0 0 auto;
+        border-radius: 12px;
+    }
 }

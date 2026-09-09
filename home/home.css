@@ -148,9 +148,27 @@
     justify-content: center;
     align-items: center;
 
-    background: var(--color-secundario);
     border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+.a-medio{
+    display: flex;
+    gap: 10px;
+    flex:1;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-texto-secundario);
+}
+
+.a-final{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.a-medio h1{
+    color: var(--color-texto);
 }
 
 .gif-content {
@@ -207,4 +225,22 @@
     justify-content: center;
     font-size: 1.1rem;
     color: var(--color-texto-secundario);
+}
+
+.a-final{
+    display:none;
+}
+
+@media (max-width: 768px){
+    .container-a{
+        flex-direction: column;
+    }
+
+    .container-a div:nth-child(1), .container-a div:nth-child(2){
+        display: none;
+    }
+
+.a-final{
+    display:block;
+}
 }

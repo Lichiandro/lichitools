@@ -60,7 +60,7 @@ export const tools = [
         ultimaActualizacion: "04-08-2026",
         estado: "Terminado"
     },
-    { //3 Conversor de bases [en proceso]
+    { //3 Conversor de bases [futuro]
         id: 3,
         nombre: "Conversor de bases",
         descripcion: "Convierte un número a distintas bases.",
@@ -91,7 +91,7 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "En proceso"
     },
-    { //4 Ruleta trucada [en proceso]
+    { //4 Ruleta trucada [futuro]
         id: 4,
         nombre: "Ruleta trucada",
         descripcion: "Ruleta de valores totalmente modificables.",
@@ -176,7 +176,7 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "En proceso"
+        estado: "Futuro"
     },
     { //7 Corrector de texto [en proceso]
         id: 7,
@@ -205,7 +205,7 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
     },
-    {//8 Conversor de números romanos [en proceso]
+    {//8 Conversor de números romanos [futuro]
         id: 8,
         nombre: "Conversor de números romanos",
         descripcion: "Pasa números decimales a romanos, y romanos a decimales.",
@@ -230,7 +230,7 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "Futuro"
+        estado: "En proceso"
     },
     {//9 Generador de Fibonacci [en proceso]
         id: 9,
@@ -310,7 +310,7 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "En proceso"
+        estado: "Futuro"
     },
     {//12 codificador de cifrado Cesar [en proceso]r
         id: 12,
@@ -365,5 +365,32 @@ export const tools = [
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
+    },
+    {//14 Conversor de metrica [futuro]
+        id: 14,
+        nombre: "Generador de sistemas métricos",
+        descripcion: "Convierte sistemas de medición a otros.",
+        info:
+        `<p>. . .</p>
+
+        <p>Permite:</p>
+
+        <ul>
+            <li>. . .</li>
+        </ul>
+
+        <p>. . .</p>`,
+
+        icono: "📏🏃‍♀️",
+        ruta: "/lichitools/tools/metrica/index.html",
+
+        autores: ["Lichiandro"],
+        relacionadas: [1, 2, 5],
+        tags: ["conversor"],
+        
+        version: "0.0.0",
+        fechaCreacion: "DD-MM-YYYY",
+        ultimaActualizacion: "DD-MM-YYYY",
+        estado: "En proceso"
     }
 ];

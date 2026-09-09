@@ -17,6 +17,12 @@
     margin: 0;
 }
 
+#browser-container div{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 #browser{
     flex: 1;
     margin: 0;
@@ -135,4 +141,16 @@
     flex-direction:row;
     align-items:center;
     gap:20px;
+}
+
+
+@media(max-width: 768px){
+    #browser-container select{
+        flex: 1;
+    }
+
+    #browser-container div{
+        display:flex;
+        gap:30px
+    }
 }

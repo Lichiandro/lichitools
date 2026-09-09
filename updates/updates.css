@@ -10,9 +10,15 @@
 
 .top{
     display:flex;
+    align-items: center;
+    justify-content: center;
 }
 
-p{
+.top p{
+    flex: 1;
+}
+
+.embed p{
     margin-top: 20px;
 }
 
@@ -57,4 +63,120 @@ h3{
 
 .gif-content:active{
     transform: scale(.5);
+}
+
+
+@media (max-width: 768px){
+    .container{
+        padding: 20px;
+        padding-bottom: 35px;
+    }
+
+    .embed{
+        display: flex;
+        margin: 0;
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+
+    .embed div{
+        gap: 0;
+    }
+
+    .embed p{
+        margin-top: 5px;
+    }
+
+    ul{
+        padding-left: 25px;
+        color: var(--color-texto-secundario);
+    }
+
+    h3{
+        margin-top: 15px;
+    }
+
+
+    @keyframes giros {
+        0% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+
+        50% {
+            transform: translate(50%) rotate(35deg);
+        }
+
+        100% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+    }
+
+    .lichi-gif {    
+        width: 150px;
+        height: 150px;
+        animation: giros 3s ease-in-out infinite;
+        cursor: pointer;
+    }
+
+    .gif-content:active{
+        transform: scale(.5);
+    }
+}
+
+@media (max-width: 600px){
+    .container{
+        padding: 20px;
+        padding-bottom: 35px;
+    }
+
+    .embed{
+        display: flex;
+        margin: 0;
+        padding: 10px;
+        margin-bottom: 20px;
+        flex-direction: column;
+    }
+
+    .embed div{
+        gap: 0;
+    }
+
+    .embed p{
+        margin-top: 5px;
+    }
+
+    ul{
+        padding-left: 25px;
+        color: var(--color-texto-secundario);
+    }
+
+    h3{
+        margin-top: 15px;
+    }
+
+
+    @keyframes giros {
+        0% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+
+        50% {
+            transform: translate(50%) rotate(35deg);
+        }
+
+        100% {
+            transform: translate(-50%) rotate(-35deg);
+        }
+    }
+
+    .lichi-gif {    
+        width: 150px;
+        height: 150px;
+        animation: giros 3s ease-in-out infinite;
+        cursor: pointer;
+    }
+
+    .gif-content:active{
+        transform: scale(.5);
+    }
 }
