@@ -17,6 +17,7 @@
         <div class="principal">
             <div class="info-simple">
                 <h2>Info</h2>
+                <input id="nombreRuleta" value="Opción ganadora">
                 <button id="miniAdd">+</button>
                 <div id="miniAll"></div>
             </div>
@@ -28,12 +29,49 @@
 
     </div>
 
-    <div class="container">
-        <h1>Configuración avanzada</h1>
-        <button id="igualar">Igualar probabilidades</button>
-        <div id="all"></div>
-        <button id="add">Añadir +</button>
-    </div>
+        <details class="container">
+            <summary>Configuración avanzada</summary>
+            <h4 id="warning" class="tip" data-tooltip="valores por debajo/encima del 100% generan bugs"></h4>
+            <div class="config">
+                <section class="tip" data-tooltip="Ajusta los valores para que sumen su 100% respetando sus proporciones">
+                    <button id="normalizar">Normalizar</button>
+                    <label for="probRadio">
+                        Probabilidades
+                        <input name="normalizar" type="radio" id="probNormalizar" value="probabilidad" checked>
+                    </label>
+                    <label for="pesoRadio">
+                        Pesos
+                        <input name="normalizar" type="radio" id="pesoNormalizar" value="peso">
+                    </label>
+                </section>
+                
+                <section class="tip" data-tooltip="Reparte los valores por igual entre todas las opciones">
+                    <button id="igualar">Igualar</button>
+                    <label for="probIgualar">
+                        Probabilidades
+                        <input name="igualar" type="radio" id="probIgualar" value="probabilidad" checked>
+                    </label>
+                    <label for="pesoIgualar">
+                        Pesos
+                        <input name="igualar" type="radio" id="pesoIgualar" value="peso">
+                    </label>
+                </section>
+                
+                <section class="tip" data-tooltip="Copia los valores de un campo a otro usando su equivalencia">
+                   <button id="cambiar">Cambiar</button>
+                    <label for="probCambiar">
+                        Probabilidades a peso
+                        <input name="cambiar" type="radio" id="probCambiar" value="probabilidad" checked>
+                    </label>
+                    <label for="pesoCambiar">
+                        Pesos a probabilidad
+                        <input name="cambiar" type="radio" id="pesoCambiar" value="peso">
+                    </label>
+                </section>
+            </div>
+            <div id="all"></div>
+            <button id="add">Añadir +</button>
+        </details>
 
     <div id="footer"></div>
 

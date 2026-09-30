@@ -1,7 +1,7 @@
 /* ===========================
     TEMAS
 =========================== */
-.tema-claro{
+:root, :root[data-theme = "tema-claro"]{
     --color-fondo: #f7fbfd;
     --color-secundario: #d5d9e2;
 
@@ -22,9 +22,13 @@
 
     --color-boton-activo: #4520ab;
     --color-boton-texto-activo: white;
+
+    --color-texto-th: white;
+    --color-fondo-th: #4a0affaa;
+    --color-fondo-td: #df9fffaa;
 }
 
-.tema-oscuro{
+:root[data-theme = "tema-oscuro"]{
     --color-fondo: #202124;
     --color-secundario: #2b2d31;
 
@@ -45,9 +49,13 @@
 
     --color-boton-activo: #5b1fff;
     --color-boton-texto-activo: white;
+
+    --color-texto-th: white;
+    --color-fondo-th: #9f5fff55;
+    --color-fondo-td: #df9fff22;
 }
 
-.tema-contraste{
+:root[data-theme = "tema-contraste"]{
     --color-fondo: black;
     --color-secundario: #111;
 
@@ -718,7 +726,7 @@ input[type="radio"]:checked::after{
 .track{
     display:flex;
     width:max-content;
-    animation:scroll 35s linear infinite;
+    animation: scroll 35s linear infinite;
 }
 
 .track span{
@@ -736,6 +744,30 @@ input[type="radio"]:checked::after{
     to{
         transform:translateX(calc(-100% / 2));
     }
+}
+
+
+/* ===========================
+   TABLAS
+=========================== */
+table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 1px solid var(--color-texto);
+    padding: 8px 15px;
+    text-align: center;
+}
+
+th{
+    background-color: var(--color-fondo-th);
+    color: var(--color-texto-th);
+}
+
+td{
+    background-color: var(--color-fondo-td);
 }
 
 
@@ -803,13 +835,6 @@ input:disabled, textarea:disabled, select:disabled, button:disabled{
     display:block;
 }
 
-
-#desplegar-menu{
-    display: none;
-}
-
-
-
 /* ===========================
    SECRETOS
 =========================== */
@@ -817,9 +842,10 @@ input:disabled, textarea:disabled, select:disabled, button:disabled{
     user-select: none;
 }
 
-rv{
+rv, #lichiContainer{
     cursor: pointer;
     transition: .5s;
+    white-space: pre;
 }
 
 rv:active:not(.revealed) {
@@ -832,10 +858,82 @@ rv:active:not(.revealed) {
     white-space: pre;
 }
 
+#lichiContainer.revealed{
+    height: 100px;
+    gap: 30px;
+    pointer-events: none;
+    display: flex;
+}
+
+#lichiContainer.revealed > *{
+    flex:1;
+}
+
+#lichiBot{
+    display: flex;
+    justify-content: end;
+    transition: 1.5s;
+}
+
+#lichiBot, #lichiFrases{
+    user-select: none;
+    pointer-events: all;
+    cursor: pointer;
+    transition: .5s;
+    white-space: pre;
+}
+
+#lichiFrases {
+    flex: 0 1 300px;
+    width: 300px;
+    max-width: 300px;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+#lichiFrases:active{
+    font-size: 125%;
+}
+
+#lichiBot:active{
+    font-size: 85%;
+}
+
+.pocoComun{
+    text-shadow: 0 0 5px #00f;
+}
+.raro{
+    text-shadow: 0 0 5px #0f0;
+}
+.muyRaro{
+    text-shadow: 0 0 5px #f00;
+}
+.rarisimo{
+    text-shadow: 0 0 5px #f0f;
+}
+.espectacular{
+    text-shadow: 0 0 5px #ff0;
+}
+
+.lichi{
+    animation: lichi 2s ease-in-out infinite;
+}
+
+@keyframes lichi {
+    0%, 100% {transform: translate(0, 0);}
+    20% {transform: translate(-2px, 2px);}
+    40% {transform: translate(2px, 0);}
+    60% {transform: translate(-2px, 2px);}
+    80% {transform: translate(2px, 0);}
+}
 
 /* ===========================
    RESPONSIVE
 =========================== */
+#desplegar-menu{
+    display: none;
+}
+
 @media (max-width: 768px){
     /*========== GENERAL ==========*/
     .container {
@@ -982,8 +1080,7 @@ rv:active:not(.revealed) {
     }
 
 
-
-
+    /*========== TABS ==========*/
     #tabs {
         display: flex;
         overflow-x: auto;

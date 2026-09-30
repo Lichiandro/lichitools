@@ -7,7 +7,13 @@ const ctx = canvas.getContext("2d");
 
 const addButton = document.getElementById("add");
 const miniAddButton = document.getElementById("miniAdd");
-const igualar = document.getElementById("igualar");
+
+const normalizarBtn = document.getElementById("normalizar");
+const igualarBtn = document.getElementById("igualar");
+const cambiarBtn = document.getElementById("cambiar");
+
+const nombreRuleta = document.getElementById("nombreRuleta");
+
 
 function randomNum(min, max) {
     return Math.random() * (max - min) + min;
@@ -18,15 +24,14 @@ function randomArray(array){
 }
 
 const colorPresets = [
-    "#ff0000",
-    "#00ff00",
-    "#0000ff",
-    "#ff9900",
-    "#ff0099",
-    "#00ff99",
-    "#99ff00",
-    "#9900ff",
-    "#0099ff"
+    "#f00", "#0f0", "#00f",
+    "#900", "#090", "#009",
+    "#ff0", "#9f0", "#f90",
+    "#f0f", "#90f", "#f09",
+    "#0ff", "#0f9", "#09f",
+    "#990", "#9f0", "#f90",
+    "#909", "#409", "#904",
+    "#099", "#094", "#049"
 ]
 
 function actualizar(modificada) {
@@ -58,11 +63,12 @@ function newOption() {
     const miniAll = document.getElementById("miniAll");
 
     const option = document.createElement("div");
-    const miniOption = document.createElement("div");
     option.classList.add("option");
+
+    const miniOption = document.createElement("div");
     miniOption.classList.add("miniOption");
 
-    
+
     //NOMBRE
     const nameLabel = document.createElement("label");
     nameLabel.textContent = "Texto de la opción:";
@@ -75,14 +81,14 @@ function newOption() {
     miniName.placeholder = "Texto...";
     name.type = "text";
     miniName.type = "text";
-    name.value = `Unnamed${id}`;
-    miniName.value = `Unnamed${id}`;
+    name.value = `Opción ${id}`;
+    miniName.value = `Opción ${id}`;
     nameLabel.appendChild(name);
     miniOption.appendChild(miniName);
 
     name.addEventListener("blur", () => {
         if(!name.value.trim()){
-            name.value = `Unnamed${id}`;
+            name.value = `Opción ${id}`;
         }
 
         miniName.value = name.value;
@@ -90,7 +96,7 @@ function newOption() {
 
     miniName.addEventListener("blur", () => {
         if(!miniName.value.trim()){
-            miniName.value = `Unnamed${id}`;
+            miniName.value = `Opción ${id}`;
         }
 
         name.value = miniName.value;
@@ -109,9 +115,9 @@ function newOption() {
     peso.type = "number";
     pesoLabel.appendChild(peso);
 
-    peso.addEventListener("input", () => {
+    peso.addEventListener("blur", () => {
         if(peso.value < 0 || !peso.value){
-            peso.value = 0;
+            peso.value = 0.01;
         }
     })
 
@@ -128,12 +134,12 @@ function newOption() {
     probabilidad.type = "number";
     probabilidadLabel.appendChild(probabilidad);
 
-    probabilidad.addEventListener("input", () => {
+    probabilidad.addEventListener("blur", () => {
         if(probabilidad.value < 0 || !probabilidad.value){
             probabilidad.value = 0;
         }
-
-        actualizar(probabilidad);
+        comprobar();
+        //actualizar(probabilidad);
     })
 
 
@@ -163,10 +169,11 @@ function newOption() {
 
     eliminar.addEventListener("click", () => {
         const l = all.querySelectorAll(".option");
-        if (l.length > 1){
+        if (l.length > 2){
             option.remove();
             miniOption.remove();
         }
+        comprobar();
     });
 
     const miniEliminar = document.createElement("button");
@@ -175,23 +182,173 @@ function newOption() {
     
     miniEliminar.addEventListener("click", () => {
         const l = all.querySelectorAll(".option");
-        if (l.length > 1){
+        if (l.length > 2){
             option.remove();
             miniOption.remove();
         }
+        comprobar();
     });
 
     all.appendChild(option);
     miniAll.appendChild(miniOption);
 }
 
-function igualarProbabilidades(){
-    const opciones = document.querySelectorAll(".probabilidad")
-    const valor = (100 / opciones.length)
-    opciones.forEach(opcion => {
-        opcion.value = valor.toFixed(2);
+function comprobar(){
+    const warning = document.getElementById("warning");
+    warning.innerHTML = "";
+
+    const opciones = document.querySelectorAll(".option");
+    let probs = 0;
+    opciones.forEach(o => {
+        const opcion = o.querySelector(".probabilidad");
+        probs += Number(opcion.value);
     })
+
+    if (!(probs == 100 || probs == 99.99)){
+        warning.innerHTML = `<span class='warning'>Advertencia: </span> la suma de probabilidaes no da 100% <span class='warning'> (actualmente ${probs.toFixed(2)}%)</span>`;
+    }
 }
+
+function igualar(opcion){
+    let radio = opcion;
+
+    if(radio == undefined){
+        radio = document.querySelector('input[name="igualar"]:checked').value;
+    }
+
+    const probs = document.querySelectorAll(".probabilidad");
+    const pesos = document.querySelectorAll(".peso");
+
+    if(radio == "probabilidad"){
+        const valor = 100 / probs.length;
+
+        probs.forEach(opcion => {
+            opcion.value = valor.toFixed(2);
+        });
+
+    } else {
+        const valor = 100 / pesos.length;
+
+        pesos.forEach(opcion => {
+            opcion.value = (valor / 100).toFixed(2);
+        });
+    }
+
+    comprobar();
+}
+
+function normalizar(){
+    const opciones = document.querySelectorAll(".option");
+    const radio = document.querySelector('input[name="normalizar"]:checked');
+    let total = 0;
+
+    if (radio.value == "probabilidad"){
+        opciones.forEach(opcion => {
+            const input = opcion.querySelector(".probabilidad");
+            total += Number(input.value);
+        });
+
+        if (total === 0) return;
+        
+        opciones.forEach(opcion => {
+            const input = opcion.querySelector(".probabilidad");
+            input.value = (Number(input.value) / total * 100).toFixed(2);
+        });
+
+    } else {
+        opciones.forEach(opcion => {
+            const input = opcion.querySelector(".peso");
+            total += Number(input.value);
+        });
+
+        if (total === 0) return;
+        
+        opciones.forEach(opcion => {
+            const input = opcion.querySelector(".peso");
+            input.value = (Number(input.value) / total).toFixed(2);
+        });
+    }
+
+    comprobar();
+}
+
+function valorTo(){
+    const opciones = document.querySelectorAll(".option");
+    const radio = document.querySelector('input[name="cambiar"]:checked');
+
+    opciones.forEach(opcion => {
+        const prob = opcion.querySelector(".probabilidad");
+        const peso = opcion.querySelector(".peso");
+
+        if(radio.value == "probabilidad"){
+            prob.value = (Number(peso.value) * 100).toFixed(2);
+
+        } else {
+            peso.value = (Number(prob.value) / 100).toFixed(2);
+        }
+    });
+
+    comprobar();
+}
+
+function dibujarCentro(centroX, centroY){
+    ctx.beginPath();
+    ctx.arc(centroX, centroY, 15, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = "#000";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+}
+
+function dibujarFlecha(centroX, centroY, radio){
+    const puntaY = centroY - radio + 10;
+    const ancho = 15;
+    const alto = 20;
+
+    ctx.beginPath();
+
+    ctx.moveTo(centroX, puntaY);
+    ctx.lineTo(centroX - ancho / 2, puntaY - alto);
+    ctx.lineTo(centroX + ancho / 2, puntaY - alto);
+
+    ctx.closePath();
+
+    ctx.fillStyle = "#f00";
+    ctx.fill();
+
+    ctx.strokeStyle = "#000";
+    ctx.stroke();
+}
+
+function dibujarResultado(){
+    if (!ganadorRuleta || girandoRuleta) return;
+
+    const nombre = ganadorRuleta.querySelector(".name").value;
+    const color = ganadorRuleta.querySelector(".colorParte").value;
+
+    ctx.fillStyle = "#fff9";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.textAlign = "center";
+    ctx.font = "30px sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#000";
+    ctx.strokeText(nombre, canvas.width / 2, canvas.height / 2 + 30);
+    ctx.fillStyle = color;
+    ctx.fillText(nombre, canvas.width / 2, canvas.height / 2 + 30);
+    ctx.restore();
+
+    ctx.strokeText(nombreRuleta.value, canvas.width / 2, canvas.height / 2 - 30);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(nombreRuleta.value, canvas.width / 2, canvas.height / 2 - 30);
+    ctx.restore();
+
+    ctx.lineWidth = 2;
+}
+
 
 let anguloNatural = 0;
 
@@ -255,8 +412,11 @@ function dibujarRuleta() {
 
         anguloActual += angulo;
     });
-}
 
+    dibujarCentro(centroX, centroY);
+    dibujarFlecha(centroX, centroY, radio);
+    dibujarResultado();
+}
 
 function ajustarCanvas() {
     const rect = canvas.getBoundingClientRect();
@@ -274,13 +434,10 @@ function elegirGanador() {
     const opciones = document.querySelectorAll(".option");
 
     const numero = Math.random() * 100;
-
     let acumulado = 0;
 
     for (const opcion of opciones) {
-        const probabilidad =
-            Number(opcion.querySelector(".probabilidad").value);
-
+        const probabilidad = Number(opcion.querySelector(".probabilidad").value);
         acumulado += probabilidad;
 
         if (numero < acumulado) {
@@ -328,13 +485,10 @@ function obtenerAnguloGanador(ganador) {
 }
 
 let girandoRuleta = false;
-let iddleRuleta = 0.001;
 let velocidadRuleta = 0;
 let anguloObjetivo = 0;
 let ganadorRuleta = null;
-
-let friccion = 0.99;
-let frenandoRuleta = false;
+let friccionAcumulada = 0;
 
 function girarRuleta() {
     if (girandoRuleta) return;
@@ -343,15 +497,62 @@ function girarRuleta() {
 
     if (!ganadorRuleta) return;
 
-    console.log(
-        "Ganador:",
-        ganadorRuleta.querySelector(".name").value
+    const angulos = obtenerAnguloGanador(ganadorRuleta);
+    const indicador = -Math.PI / 2;
+
+    // Elegimos un punto aleatorio dentro del sector ganador.
+    // Esto permite que el resultado tenga un pequeño margen de ruido.
+    const puntoObjetivo = randomNum(
+        angulos.inicio,
+        angulos.fin
     );
 
-    iddleRuleta = 0;
-    frenandoRuleta = false;
-    girandoRuleta = true;
+    /*
+     * Queremos que:
+     *
+     * puntoObjetivo + anguloNatural = indicador
+     *
+     * Por lo tanto:
+     *
+     * anguloNatural = indicador - puntoObjetivo
+     */
+    let objetivo = indicador - puntoObjetivo;
+
+    /*
+     * Convertimos el objetivo a un ángulo positivo.
+     */
+    objetivo =
+        ((objetivo % (Math.PI * 2)) + Math.PI * 2)
+        % (Math.PI * 2);
+
+    /*
+     * Averiguamos en qué vuelta está actualmente la ruleta.
+     */
+    const vueltaActual =
+        Math.floor(anguloNatural / (Math.PI * 2));
+
+    /*
+     * Queremos darle 5 vueltas COMPLETAS más.
+     */
+    anguloObjetivo =
+        (vueltaActual + 5) * (Math.PI * 2) + objetivo;
+
+    /*
+     * Si por alguna razón el objetivo quedó detrás
+     * de la posición actual, agregamos otra vuelta.
+     */
+    if (anguloObjetivo <= anguloNatural) {
+        anguloObjetivo += Math.PI * 2;
+    }
+
+    console.log("Ganador: ", ganadorRuleta.querySelector(".name").value);
+
+    console.log("Sector ganador:", angulos);
+    console.log("Punto objetivo:", puntoObjetivo);
+    console.log("Ángulo objetivo:", anguloObjetivo);
+
     velocidadRuleta = 0.2;
+    girandoRuleta = true;
 }
 
 window.addEventListener("resize", ajustarCanvas);
@@ -360,59 +561,45 @@ ajustarCanvas();
 
 miniAddButton.addEventListener("click", () => {
     newOption();
-    igualarProbabilidades();
+    igualar("probabilidad");
+    igualar("peso");
 });
+
 addButton.addEventListener("click", newOption);
-igualar.addEventListener("click", igualarProbabilidades);
+
+normalizarBtn.addEventListener("click", normalizar);
+igualarBtn.addEventListener("click", () => {
+    igualar();
+});
+cambiarBtn.addEventListener("click", valorTo);
 
 function animar() {
     if (girandoRuleta) {
-        const angulos = obtenerAnguloGanador(ganadorRuleta);
-        const indicador = -Math.PI / 2;
 
-        let posicionIndicador = indicador - anguloNatural;
+        const distanciaRestante = anguloObjetivo - anguloNatural;
 
-        posicionIndicador =
-            ((posicionIndicador % (Math.PI * 2)) + Math.PI * 2)
-            % (Math.PI * 2);
-
-        const ganadorDebajoDelIndicador =
-            posicionIndicador >= angulos.inicio &&
-            posicionIndicador <= angulos.fin;
-
-        // Durante las primeras 5 vueltas no aplicamos fricción
-        const vueltas = anguloNatural / (Math.PI * 2);
-
-        if (vueltas >= 5) {
-
-            if (ganadorDebajoDelIndicador) {
-                velocidadRuleta *= friccion;
-            } else {
-                if (velocidadRuleta < 0.2) {
-                    velocidadRuleta = 0.2;
-                }
-            }
+        if (distanciaRestante > 2) {
+            velocidadRuleta = 0.2;
 
         } else {
+            velocidadRuleta *= 0.98;
 
-            if (velocidadRuleta < 0.2) {
-                velocidadRuleta = 0.2;
+            if (velocidadRuleta < 0.001) {
+                velocidadRuleta = 0.001;
             }
         }
 
-        anguloNatural += velocidadRuleta;
-
-        if (velocidadRuleta < 0.001 && vueltas >= 5) {
+        if (anguloNatural + velocidadRuleta >= anguloObjetivo) {
+            anguloNatural = anguloObjetivo;
             velocidadRuleta = 0;
             girandoRuleta = false;
-            iddleRuleta = 0.001;
-        }
 
-    } else {
-        anguloNatural += iddleRuleta;
+        } else {
+            anguloNatural += velocidadRuleta;
+        }
     }
 
-    ctx.fillStyle = "white";
+    ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     dibujarRuleta();
@@ -424,6 +611,8 @@ function animar() {
 newOption();
 newOption();
 newOption();
+igualar("probabilidad");
+igualar("peso");
 animar();
 
 const girar = document.getElementById("girar");

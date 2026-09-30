@@ -31,6 +31,16 @@ h3{
     margin-top: 20px;
 }
 
+.updateName::after {
+    content: "";
+    display: block;
+    width: 75%;
+    height: 4px;
+    margin-top: 10px;
+    background: var(--color-boton);
+    border-radius: 999px;
+}
+
 .gif-content {
     display: flex;
     flex:1;

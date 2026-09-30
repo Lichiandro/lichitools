@@ -64,7 +64,7 @@ updates.reverse().forEach(update => {
     <div>
         <div class="top">
             <p>Versión: <strong class="tip" data-tooltip="número de versión">${update.version}</strong></p>
-            <p><strong>${update.fecha}</strong></p>
+            <p><strong class="tip" data-tooltip="fecha de publicación">${update.fecha}</strong></p>
         </div>
             
         <h2 class="updateName">${update.nombre}</h2>
@@ -79,7 +79,7 @@ updates.reverse().forEach(update => {
 
         ${listaEstilo}
 
-        <p><strong class="tip" data-tooltip="desarrollador principal">Lichiandro</strong></p>
+        <p><strong class="tip" data-tooltip="firma del desarrollador principal">Lichiandro</strong></p>
     </div>
 
     <div class='gif-content'>

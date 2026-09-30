@@ -105,12 +105,11 @@ function setPreference(key, value){
 const selectorTema = document.getElementById("tema");
 const tema = getPreference("tema", "tema-claro");
 
-document.body.classList.add(tema);
+document.documentElement.dataset.theme = tema;
 selectorTema.value = tema;
 
 selectorTema.addEventListener("change", () => {
-    document.body.classList.remove("tema-claro", "tema-oscuro", "tema-contraste");
-    document.body.classList.add(selectorTema.value);
+    document.documentElement.dataset.theme = selectorTema.value;
     setPreference("tema", selectorTema.value);
 });
 
@@ -156,13 +155,81 @@ document.querySelectorAll("[data-icon]").forEach(icon => {
 });
 
 
+/* ===========================
+   SECRETOS
+=========================== */
 const rvTag = document.querySelectorAll("rv");
-
 if (rvTag){
     rvTag.forEach(rv => {
         rv.addEventListener("click", () => {
-            rv.textContent = rv.dataset.rv;
+            rv.innerHTML = rv.dataset.rv;
             rv.classList.add("revealed");
         })
     });
+}
+
+function randomNum(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+import { bot } from "/lichitools/layout/data/lichibot.js";
+import { botPocoComun } from "/lichitools/layout/data/lichibot.js";
+import { botRaro } from "/lichitools/layout/data/lichibot.js";
+import { botMuyRaro } from "/lichitools/layout/data/lichibot.js";
+import { botRarisimo } from "/lichitools/layout/data/lichibot.js";
+import { botEspectacular } from "/lichitools/layout/data/lichibot.js";
+
+let frases = [];
+let copia = [];
+while (frases.length < 50){
+    const rareza = randomNum(0, 100);
+    if (rareza > 30){
+        copia = [...bot].sort(() => Math.random() - 0.5).slice(0,1);
+
+    } else if (rareza > 15){
+        copia = [...botPocoComun].sort(() => Math.random() - 0.5).slice(0,1);
+
+    } else if (rareza > 5.5){
+        copia = [...botRaro].sort(() => Math.random() - 0.5).slice(0,1);
+
+    } else if (rareza > 2.5){
+        copia = [...botMuyRaro].sort(() => Math.random() - 0.5).slice(0,1);
+
+    } else if (rareza > 0.5){
+        copia = [...botRarisimo].sort(() => Math.random() - 0.5).slice(0,1);
+
+    } else{
+        copia = [...botEspectacular].sort(() => Math.random() - 0.5).slice(0,1);
+    }
+
+    if (!frases.includes(copia[0])){
+        frases.push(...copia);
+    }
+}
+
+function aparecerLichiBot(){
+lichiContainer.innerHTML = lichiContainer.dataset.bot;
+    lichiContainer.dataset.bot = "";
+    lichiContainer.classList.add("revealed");
+    lichiContainer.removeEventListener("click", aparecerLichiBot);
+
+    const lichiBot = document.getElementById("lichiFrases");
+    if (lichiBot){
+        lichiBot.addEventListener("click", () => {
+            if (frases.length === 0) {
+                lichiBot.classList = "";
+                lichiBot.innerHTML = "Me quedé sin frases.";
+                return;
+            }
+
+            lichiBot.innerHTML = frases[0].texto;
+            lichiBot.classList = frases[0].efecto;
+            frases.shift();
+        });
+    }
+}
+
+const lichiContainer = document.querySelector("#lichiContainer");
+if (lichiContainer){
+    lichiContainer.addEventListener("click", aparecerLichiBot);
 }

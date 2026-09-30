@@ -27,7 +27,7 @@ export const tools = [
         ultimaActualizacion: "25-08-2026",
         estado: "Terminado"
     },
-    { //2 Calculadora de porcentajes [en proceso]
+    { //2 Calculadora de porcentajes [terminado]
         id: 2,
         nombre: "Calculadora de porcentajes",
         descripcion: "Ofrece calculos para resolver porcentajes.",
@@ -60,7 +60,7 @@ export const tools = [
         ultimaActualizacion: "04-08-2026",
         estado: "Terminado"
     },
-    { //3 Conversor de bases [futuro]
+    { //3 Conversor de bases [terminado]
         id: 3,
         nombre: "Conversor de bases",
         descripcion: "Convierte un número a distintas bases.",
@@ -83,15 +83,15 @@ export const tools = [
         ruta: "/lichitools/tools/conversor_bases/index.html",
 
         autores: ["Lichiandro"],
-        relacionadas: [1, 2, 5],
-        tags: ["matemática", "programación", "conversor", "educación"],
+        relacionadas: [2, 1, 8],
+        tags: ["matemática", "programación", "conversor", "educación", "destacada"],
         
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "En proceso"
+        estado: "Terminado"
     },
-    { //4 Ruleta trucada [futuro]
+    { //4 Ruleta trucada [terminado]
         id: 4,
         nombre: "Ruleta trucada",
         descripcion: "Ruleta de valores totalmente modificables.",
@@ -115,10 +115,10 @@ export const tools = [
         relacionadas: [1, 2, 5],
         tags: ["matemática", "entretenimiento", "utilidades"],
         
-        version: "0.0.0",
-        fechaCreacion: "DD-MM-YYYY",
-        ultimaActualizacion: "DD-MM-YYYY",
-        estado: "En proceso"
+        version: "1.0.0",
+        fechaCreacion: "30-09-2026",
+        ultimaActualizacion: "30-09-2026",
+        estado: "Terminado"
     },
     { //5 Traductor de código morse [terminado]
         id: 5,
@@ -176,7 +176,7 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "Futuro"
+        estado: "En proceso"
     },
     { //7 Corrector de texto [en proceso]
         id: 7,
@@ -203,9 +203,9 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "Futuro"
+        estado: "En proceso"
     },
-    {//8 Conversor de números romanos [futuro]
+    {//8 Conversor de números romanos [terminado]
         id: 8,
         nombre: "Conversor de números romanos",
         descripcion: "Pasa números decimales a romanos, y romanos a decimales.",
@@ -224,13 +224,13 @@ export const tools = [
         ruta: "/lichitools/tools/conversor_romanos/index.html",
 
         autores: ["Lichiandro"],
-        relacionadas: [1, 2, 5],
+        relacionadas: [3, 2, 5],
         tags: ["matemática", "conversor", "educación"],
         
-        version: "0.0.0",
-        fechaCreacion: "DD-MM-YYYY",
-        ultimaActualizacion: "DD-MM-YYYY",
-        estado: "En proceso"
+        version: "1.0.0",
+        fechaCreacion: "16-09-2026",
+        ultimaActualizacion: "16-09-2026",
+        estado: "Terminado"
     },
     {//9 Generador de Fibonacci [en proceso]
         id: 9,
@@ -257,9 +257,9 @@ export const tools = [
         version: "0.0.0",
         fechaCreacion: "DD-MM-YYYY",
         ultimaActualizacion: "DD-MM-YYYY",
-        estado: "Futuro"
+        estado: "En proceso"
     },
-    {//10 Generador de contraseñas [en proceso]
+    {//10 Generador de contraseñas [futuro]
         id: 10,
         nombre: "Generador de contraseñas",
         descripcion: "Genera códigos para utilizar en contraseñas.",
@@ -286,7 +286,7 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
     },
-    {//11 Salvapantallas [en proceso]
+    {//11 Salvapantallas [futuro]
         id: 11,
         nombre: "Salvapantallas",
         descripcion: "Un salvapantallas normal.",
@@ -312,7 +312,7 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
     },
-    {//12 codificador de cifrado Cesar [en proceso]r
+    {//12 codificador de cifrado Cesar [futuro]
         id: 12,
         nombre: "Cifrado Cesar",
         descripcion: "Codifica utilizando el Cifrado Cesar.",
@@ -339,7 +339,7 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
     },
-    {//13 Generador de figuras geométricas [en proceso]
+    {//13 Generador de figuras geométricas [futuro]
         id: 13,
         nombre: "Generador de figuras geométricas",
         descripcion: "Genera figuras geométricas de X vértices.",
@@ -366,9 +366,9 @@ export const tools = [
         ultimaActualizacion: "DD-MM-YYYY",
         estado: "Futuro"
     },
-    {//14 Conversor de metrica [futuro]
+    {//14 Conversor de medidas [en proceso]
         id: 14,
-        nombre: "Generador de sistemas métricos",
+        nombre: "Conversor de sistemas métricos",
         descripcion: "Convierte sistemas de medición a otros.",
         info:
         `<p>. . .</p>

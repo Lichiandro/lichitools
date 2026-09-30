@@ -14,8 +14,72 @@
     
     <div class="container">
         <h1>Conversor de números romanos</h1>
-        <h3>Proximamente</h3>
-        <h4>Proyecto en desarrollo, Disculpen la tardanza :P</h4>
+
+        <div class="areas">
+            <div>
+                <label>
+                    <span id="entradaLabel">Número en decimal:</span>
+                    <input id="entrada" type="number" placeholder="número decimal..." value="1">
+                </label>
+            </div>
+
+            <button id="modo" data-tooltip="intercambiar conversión" class="tip">⇄</button>
+
+            <div>
+                <label>
+                    <span id="salidaLabel">Número en romano:</span>
+                    <input id="salida" type="text" placeholder="número romano..." value="I" readonly>
+                </label>
+            </div>
+        </div>
+
+        <div id="extras">
+            <button id="copy"><span class="icon" data-icon="copy"></span><span>copiar</span></button>
+
+            <label data-tooltip="permitir entradas no validas" for="experimental" class="checkbox tip">
+                Valores experimentales
+                <input name="experimental" type="checkbox" id="experimental">
+            </label>
+        </div>
+
+        
+        <div id="descomposicion">
+            <h2>Descomposición</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <td></td>
+                        <th>Miles</th>
+                        <th>Centenas</th>
+                        <th>Decenas</th>
+                        <th>Unidades</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th>Decimal</th>
+                        <td id="miles">0</td>
+                        <td id="centenas">0</td>
+                        <td id="decenas">0</td>
+                        <td id="unidades">1</td>
+                    </tr>
+
+                    <tr>
+                        <th>Romano</th>
+                        <td id="milesRom">-</td>
+                        <td id="centenasRom">-</td>
+                        <td id="decenasRom">-</td>
+                        <td id="unidadesRom">I</td>
+                    </tr>
+
+                    <tr>
+                        <th>Número final</th>
+                        <td colspan="4" id="finalRom">I</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div id="footer"></div>

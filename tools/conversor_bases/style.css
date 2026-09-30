@@ -1,16 +1,71 @@
-.barraSuperior, .barraInferior{
-    display:flex;
+.container > div {
+    display: flex;
+    padding: 20px 50px 0 50px;
+    gap: 20px;
+}
+
+.selectorBase {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap:15px;
-    margin-bottom:30px;
 }
 
-#modo{
-    flex:1;
-    margin:0;
+.selectorBase > button {
+    width: 100px;
+    height: 100px;
 }
 
-.barraInferior button, input{
-    width:180px;
-    margin:0;
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#convertir {
+    width: 50%;
+    margin-top: 40px;
+}
+
+#invertir {
+    font-size: 50px;
+}
+
+table {
+    margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .container > div {
+        flex-direction: column;
+        width: 100%;
+        padding: 20px 20px 0 20px;
+        box-sizing: border-box;
+    }
+
+    .selectorBase {
+        width: 100%;
+    }
+
+    #invertir {
+        width: 70px;
+        height: 70px;
+        font-size: 40px;
+    }
+
+    #convertir {
+        width: 80%;
+    }
+
+    .embed {
+        width: 95%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: auto;
+    }
 }

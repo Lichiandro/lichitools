@@ -1,0 +1,126 @@
+:root{
+    --color-body: #fff;
+
+    --color-div: #aaa;
+
+    --color-h1: #000;
+    --color-h2: #444;
+    --color-p: #000;
+
+    --color-back-button: #ddd;
+    --color-text-button: #222;
+
+    --color-back-input: #ccc;
+    --color-text-input: #000;
+}
+
+:root[data-theme="theme-a"]{
+    --color-body: #181a1f;
+
+    --color-div: #2a2d34;
+
+    --color-h1: #ffffff;
+    --color-h2: #b8bcc7;
+    --color-p: #e6e8ec;
+
+    --color-back-button: #3a3e47;
+    --color-text-button: #ffffff;
+
+    --color-back-input: #252830;
+    --color-text-input: #f0f1f3;
+}
+
+:root[data-theme="theme-b"]{
+    --color-body: #fff4e6;
+
+    --color-div: #f2d3b1;
+
+    --color-h1: #4a2412;
+    --color-h2: #7a4a2a;
+    --color-p: #3b2418;
+
+    --color-back-button: #d9824b;
+    --color-text-button: #ffffff;
+
+    --color-back-input: #ffe0bf;
+    --color-text-input: #3b2418;
+}
+
+:root[data-theme="theme-c"]{
+    --color-body: #0b0614;
+
+    --color-div: #1a0f2e;
+
+    --color-h1: #ff4fd8;
+    --color-h2: #b98cff;
+    --color-p: #e8dfff;
+
+    --color-back-button: #ff2bb5;
+    --color-text-button: #0b0614;
+
+    --color-back-input: #26143f;
+    --color-text-input: #00f5ff;
+}
+
+:root[data-theme="theme-d"]{
+    --color-body: #101a14;
+
+    --color-div: #1d3024;
+
+    --color-h1: #a7f3b2;
+    --color-h2: #72c982;
+    --color-p: #d7eadd;
+
+    --color-back-button: #4d9b62;
+    --color-text-button: #08110b;
+
+    --color-back-input: #17261c;
+    --color-text-input: #9be7a8;
+}
+
+
+* {
+    transition: 0.5s;
+}
+
+body{
+    background-color: var(--color-body);
+    display: flex;
+    justify-content: center;
+}
+
+div{
+    background-color: var(--color-div);
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: #000 0 0 10px;
+    width: 70%;
+}
+
+h1{
+    color: var(--color-h1);
+}
+
+h2{
+    color: var(--color-h2);
+}
+
+p{
+    color: var(--color-p);
+}
+
+button{
+    background-color: var(--color-back-button);
+    color: var(--color-text-button);
+}
+
+input{
+    background-color: var(--color-back-input);
+    color: var(--color-text-input);
+}
+
+select{
+    background-color: var(--color-back-input);
+    color: var(--color-text-input);
+}

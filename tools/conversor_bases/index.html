@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/lichiTools/layout/layout.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/lichiTools/tools/conversor_bases/style.css">
     <title>Conversor de bases</title>
 </head>
 
@@ -14,8 +14,34 @@
 
     <div class="container">
         <h1>Conversor de bases</h1>
-        <h3>Proximamente</h3>
-        <h4>Proyecto en desarrollo, Disculpen la tardanza :P</h4>
+        
+        <div>
+            <div class="selectorBase">
+                <label>
+                    <span id="entradaLabel">Entrada:</span>
+                    <input id="entrada" type="text" placeholder="entrada...">
+                </label>
+                
+                <select id="entradaSelect"></select>
+            </div>
+
+            <div class="selectorBase">
+                <button id="invertir" data-tooltip="intercambiar conversión" class="tip">⇄</button>
+            </div>
+
+            <div class="selectorBase">
+                <label>
+                    <span id="salidaLabel">Salida:</span>
+                    <input id="salida" type="text" placeholder="salida..." readonly>
+                </label>
+                
+                <select id="salidaSelect"></select>
+            </div>
+        </div>
+
+        <button id="convertir">Convertir</button>
+
+        <div class="embed" style="display:none;"></div>
     </div>
 
     <div id="footer"></div>
